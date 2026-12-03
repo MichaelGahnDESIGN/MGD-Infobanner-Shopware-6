@@ -20,7 +20,7 @@ Du kannst einstellen:
 
 ## Installieren
 
-1. Lade die Datei `MgdInfobanner-1.1.0.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-Shopware-6/releases
+1. Lade die Datei `MgdInfobanner-1.3.0.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-Shopware-6/releases
 2. Öffne im Shopware-Admin **Erweiterungen → Meine Erweiterungen → Erweiterung hochladen**.
 3. Wähle die ZIP-Datei aus, klicke auf **Installieren** und dann auf **Aktivieren**.
 4. Leere danach den Cache (**Einstellungen → System → Caches & Indizes**).
@@ -75,6 +75,16 @@ Alles andere wird aus Sicherheitsgründen nicht übernommen. Dann erscheint kein
 ## Gut zu wissen
 
 - Die Texte der Konfiguration gelten für alle Sprachen eines Verkaufskanals. Texte je Sprache gehen über Erlebniswelten.
+
+## Lizenz: kostenlos
+
+MGD Infobanner kostet nichts. Du findest in der Shopware-Verwaltung unter **Einstellungen → Erweiterungen → MGD Infobanner** eine **Free-Lizenz**:
+
+1. Dort stehen deine Domain und deine Installations-ID.
+2. Den **Free-Schlüssel** siehst du erst nach einem Klick auf **Anzeigen** oder **Kopieren**.
+3. Steht da „Noch kein Schlüssel“? Dann schalte **Installation melden** ein. Der Schlüssel kommt bei der ersten Meldung.
+
+Du brauchst den Schlüssel nur, wenn wir dir bei einer Frage helfen sollen. Gib ihn nicht öffentlich weiter.
 
 ## Aktualisieren
 

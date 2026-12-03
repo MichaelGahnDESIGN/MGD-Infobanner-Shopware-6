@@ -1,5 +1,10 @@
 # Änderungen
 
+## [1.3.0] - 2026-12-03
+
+- Neuer Baukasten 1.22: Lizenzkarte mit Free-Schlüssel, einheitlicher Seitenkopf, Farben Schwarz/Weiß/Rot.
+- Neues Symbol in Schwarz und Weiß.
+
 ## [1.2.0] - 2026-12-03
 
 - Neu: Viel genauere Seiten-Auswahl: mehrere Seitenarten gleichzeitig (Startseite, Artikel, Kategorien, Kundenkonto, Warenkorb und Kasse), bestimmte Seiten zeigen oder ausschließen. Die alte Einstellung wird übernommen.
