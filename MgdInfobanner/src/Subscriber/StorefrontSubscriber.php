@@ -31,7 +31,9 @@ final class StorefrontSubscriber implements EventSubscriberInterface
         $event->setParameter('mgdInfobanner', Placement::collect(
             BannerConfig::globals(is_array($config) ? $config : []),
             $route === 'frontend.home.page',
-            str_starts_with($route, 'frontend.checkout.')
+            str_starts_with($route, 'frontend.checkout.'),
+            time(),
+            new \DateTimeZone(BannerConfig::ZONE)
         ));
     }
 }

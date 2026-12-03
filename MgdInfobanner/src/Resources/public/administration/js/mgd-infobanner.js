@@ -3,7 +3,7 @@
 'use strict';
 // Vorschau CSS
 const style = document.createElement('style');
-style.textContent = "/* Vorschau im Layout Designer */\n.mgdib-cms{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;width:100%;padding:14px 20px;background:#ff8a10;color:#1a1a2b;text-align:center;overflow-wrap:anywhere;}\n.mgdib-cms__btn{display:inline-block;padding:8px 22px;border-radius:999px;background:#1a1a2b;color:#fff;font-weight:700;}\n.mgdib-cms--mini{justify-content:center;padding:10px;font-size:12px;}\n.mgdib-cms-color{display:flex;align-items:center;gap:10px;margin:0 0 12px;}\n.mgdib-cms-color input{width:56px;height:36px;padding:2px;}\n";
+style.textContent = "/* Vorschau im Layout Designer */\n.mgdib-cms{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;width:100%;padding:14px 20px;background:#ff8a10;color:#1a1a2b;text-align:center;overflow-wrap:anywhere;}\n.mgdib-cms__btn{display:inline-block;padding:8px 22px;border-radius:999px;background:#1a1a2b;color:#fff;font-weight:700;}\n.mgdib-cms--mini{justify-content:center;padding:10px;font-size:12px;}\n.mgdib-cms-color{display:flex;align-items:center;gap:10px;margin:0 0 12px;}\n.mgdib-cms-color input{width:56px;height:36px;padding:2px;}\n.mgdib-cms-date{display:flex;flex-direction:column;gap:4px;margin:0 0 12px;}\n.mgdib-cms-date input{min-height:44px;padding:6px 10px;}\n";
 document.head.appendChild(style);
 // Erlebniswelten: Element + Block "MGD Infobanner"
 
@@ -13,7 +13,7 @@ const LAYOUTS = [{"value":"center","label":"Mittig: Text und Knopf nebeneinander
 const GRADIENTS = [{"value":"middle","label":"Verlauf: außen Farbe 1, Mitte Farbe 2"},{"value":"horizontal","label":"Verlauf von links nach rechts"},{"value":"diagonal","label":"Verlauf schräg"},{"value":"vertical","label":"Verlauf von oben nach unten"},{"value":"none","label":"Kein Verlauf (nur Farbe 1)"}];
 const GRAD = { middle: '90deg,{a} 0%,{b} 50%,{a} 100%', horizontal: '90deg,{a},{b}', diagonal: '135deg,{a},{b}', vertical: '180deg,{a},{b}' };
 
-const DEFAULTS = {"prefix":"Neues System:","text":"Da können noch Fehler passieren. Ist dir etwas aufgefallen, sag uns kurz Bescheid.","buttonLabel":"Support","buttonUrl":"\/kontakt","buttonNewTab":false,"closable":false,"layout":"center","preset":"own","gradient":"middle","color1":"#ff9d24","color2":"#ff7a00","textColor":"#1a1a2b","buttonBg":"#1a1a2b","buttonColor":"#ffffff"};
+const DEFAULTS = {"prefix":"Neues System:","text":"Da können noch Fehler passieren. Ist dir etwas aufgefallen, sag uns kurz Bescheid.","buttonLabel":"Support","buttonUrl":"\/kontakt","buttonNewTab":false,"closable":false,"start":"","end":"","layout":"center","preset":"own","gradient":"middle","color1":"#ff9d24","color2":"#ff7a00","textColor":"#1a1a2b","buttonBg":"#1a1a2b","buttonColor":"#ffffff"};
 const defaultConfig = {};
 Object.keys(DEFAULTS).forEach((key) => {
     defaultConfig[key] = { source: 'static', value: DEFAULTS[key] };
@@ -85,6 +85,9 @@ Shopware.Component.register('sw-cms-el-config-mgd-infobanner', {
                 </label>
             </template>
             <mt-switch v-model="element.config.closable.value" label="Besucher dürfen das Banner schließen" @update:model-value="changed"></mt-switch>
+            <label class="mgdib-cms-date"><span>Zeigen ab (leer = sofort)</span><input type="datetime-local" v-model="element.config.start.value" @input="changed"></label>
+            <label class="mgdib-cms-date"><span>Zeigen bis (leer = dauerhaft)</span><input type="datetime-local" v-model="element.config.end.value" @input="changed"></label>
+            <p>Deutsche Zeit. Beide Felder leer: Das Banner bleibt dauerhaft.</p>
         </div>`,
     mixins: [Shopware.Mixin.getByName('cms-element')],
     data() {

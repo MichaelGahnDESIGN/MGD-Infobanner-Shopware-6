@@ -35,4 +35,9 @@ $cms = Renderer::render(BannerConfig::banner(['prefix' => 'A', 'text' => 'B', 'b
 $ok(str_contains($cms, '#123456') && str_contains($cms, 'rel="noopener noreferrer"'), 'CMS Element');
 $ok(Renderer::render(BannerConfig::banner(['color1' => 'red;}x{', 'text' => 'B'])) !== '' && !str_contains(Renderer::render(BannerConfig::banner(['color1' => 'red;}x{', 'text' => 'B'])), 'red;}'), 'böse Farbe');
 $ok(Renderer::render(BannerConfig::banner(['text' => ['x']])) === '', 'Array statt Text');
+// Zeitraum
+$ok(implode('', $html(['b1End' => '2020-01-01T10:00:00.000+00:00'] + $base)) === '', 'abgelaufen');
+$ok(str_contains($html(['b1Start' => '2020-01-01T10:00:00.000+00:00', 'b1End' => '2090-01-01T10:00:00.000+00:00'] + $base)['above_footer'], 'data-mgdib-until='), 'im Zeitraum');
+$ok(count(BannerConfig::globals([])) === 5 && str_contains($html($base + ['b5Active' => true, 'b5Text' => 'Fuenf', 'b5Position' => 'top'])['top'], 'Fuenf'), '5 Banner');
+$ok(Renderer::render(BannerConfig::banner(['text' => 'B', 'end' => '2020-01-01T10:00'])) === '', 'CMS Element abgelaufen');
 echo "OK $n Tests\n";

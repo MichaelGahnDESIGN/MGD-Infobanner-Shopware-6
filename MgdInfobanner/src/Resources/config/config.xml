@@ -42,6 +42,16 @@
             <label lang="de-DE">Link in neuem Tab öffnen</label>
             <defaultValue>false</defaultValue>
         </input-field>
+        <input-field type="datetime">
+            <name>b1Start</name>
+            <label>Zeigen ab (leer = sofort)</label>
+            <label lang="de-DE">Zeigen ab (leer = sofort)</label>
+        </input-field>
+        <input-field type="datetime">
+            <name>b1End</name>
+            <label>Zeigen bis (leer = dauerhaft)</label>
+            <label lang="de-DE">Zeigen bis (leer = dauerhaft)</label>
+        </input-field>
         <input-field type="single-select">
             <name>b1Position</name>
             <label>Wo soll das Banner erscheinen?</label>
@@ -281,6 +291,16 @@
             <label>Link in neuem Tab öffnen</label>
             <label lang="de-DE">Link in neuem Tab öffnen</label>
             <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="datetime">
+            <name>b2Start</name>
+            <label>Zeigen ab (leer = sofort)</label>
+            <label lang="de-DE">Zeigen ab (leer = sofort)</label>
+        </input-field>
+        <input-field type="datetime">
+            <name>b2End</name>
+            <label>Zeigen bis (leer = dauerhaft)</label>
+            <label lang="de-DE">Zeigen bis (leer = dauerhaft)</label>
         </input-field>
         <input-field type="single-select">
             <name>b2Position</name>
@@ -522,6 +542,16 @@
             <label lang="de-DE">Link in neuem Tab öffnen</label>
             <defaultValue>false</defaultValue>
         </input-field>
+        <input-field type="datetime">
+            <name>b3Start</name>
+            <label>Zeigen ab (leer = sofort)</label>
+            <label lang="de-DE">Zeigen ab (leer = sofort)</label>
+        </input-field>
+        <input-field type="datetime">
+            <name>b3End</name>
+            <label>Zeigen bis (leer = dauerhaft)</label>
+            <label lang="de-DE">Zeigen bis (leer = dauerhaft)</label>
+        </input-field>
         <input-field type="single-select">
             <name>b3Position</name>
             <label>Wo soll das Banner erscheinen?</label>
@@ -716,6 +746,506 @@
         </input-field>
         <input-field type="bool">
             <name>b3Closable</name>
+            <label>Besucher dürfen das Banner schließen</label>
+            <label lang="de-DE">Besucher dürfen das Banner schließen</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+    </card>
+    <card>
+        <title>Banner 4</title>
+        <title lang="de-DE">Banner 4</title>
+        <input-field type="bool">
+            <name>b4Active</name>
+            <label>Banner anzeigen</label>
+            <label lang="de-DE">Banner anzeigen</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="text">
+            <name>b4Prefix</name>
+            <label>Fetter Anfang</label>
+            <label lang="de-DE">Fetter Anfang</label>
+            <defaultValue></defaultValue>
+        </input-field>
+        <input-field type="textarea">
+            <name>b4Text</name>
+            <label>Text</label>
+            <label lang="de-DE">Text</label>
+            <defaultValue></defaultValue>
+        </input-field>
+        <input-field type="text">
+            <name>b4ButtonLabel</name>
+            <label>Knopf-Beschriftung (leer = kein Knopf)</label>
+            <label lang="de-DE">Knopf-Beschriftung (leer = kein Knopf)</label>
+            <defaultValue></defaultValue>
+        </input-field>
+        <input-field type="text">
+            <name>b4ButtonUrl</name>
+            <label>Knopf-Link</label>
+            <label lang="de-DE">Knopf-Link</label>
+            <helpText>Erlaubt: https://…, ein Pfad wie /kontakt, mailto: oder tel:. Alles andere zeigt keinen Knopf.</helpText>
+            <helpText lang="de-DE">Erlaubt: https://…, ein Pfad wie /kontakt, mailto: oder tel:. Alles andere zeigt keinen Knopf.</helpText>
+            <defaultValue></defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>b4ButtonNewTab</name>
+            <label>Link in neuem Tab öffnen</label>
+            <label lang="de-DE">Link in neuem Tab öffnen</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="datetime">
+            <name>b4Start</name>
+            <label>Zeigen ab (leer = sofort)</label>
+            <label lang="de-DE">Zeigen ab (leer = sofort)</label>
+        </input-field>
+        <input-field type="datetime">
+            <name>b4End</name>
+            <label>Zeigen bis (leer = dauerhaft)</label>
+            <label lang="de-DE">Zeigen bis (leer = dauerhaft)</label>
+        </input-field>
+        <input-field type="single-select">
+            <name>b4Position</name>
+            <label>Wo soll das Banner erscheinen?</label>
+            <label lang="de-DE">Wo soll das Banner erscheinen?</label>
+            <options>
+                <option>
+                    <id>above_footer</id>
+                    <name>Direkt über dem Footer</name>
+                    <name lang="de-DE">Direkt über dem Footer</name>
+                </option>
+                <option>
+                    <id>below_header</id>
+                    <name>Unter dem Header (Menü)</name>
+                    <name lang="de-DE">Unter dem Header (Menü)</name>
+                </option>
+                <option>
+                    <id>top</id>
+                    <name>Ganz oben auf der Seite</name>
+                    <name lang="de-DE">Ganz oben auf der Seite</name>
+                </option>
+                <option>
+                    <id>bottom_fixed</id>
+                    <name>Unten am Bildschirm festgeklebt</name>
+                    <name lang="de-DE">Unten am Bildschirm festgeklebt</name>
+                </option>
+                <option>
+                    <id>none</id>
+                    <name>Nicht automatisch (nur selbst platzieren)</name>
+                    <name lang="de-DE">Nicht automatisch (nur selbst platzieren)</name>
+                </option>
+            </options>
+            <defaultValue>above_footer</defaultValue>
+        </input-field>
+        <input-field type="single-select">
+            <name>b4Visibility</name>
+            <label>Auf welchen Seiten?</label>
+            <label lang="de-DE">Auf welchen Seiten?</label>
+            <options>
+                <option>
+                    <id>all</id>
+                    <name>Auf allen Seiten</name>
+                    <name lang="de-DE">Auf allen Seiten</name>
+                </option>
+                <option>
+                    <id>home</id>
+                    <name>Nur auf der Startseite</name>
+                    <name lang="de-DE">Nur auf der Startseite</name>
+                </option>
+                <option>
+                    <id>no_checkout</id>
+                    <name>Überall außer Warenkorb und Kasse</name>
+                    <name lang="de-DE">Überall außer Warenkorb und Kasse</name>
+                </option>
+            </options>
+            <defaultValue>all</defaultValue>
+        </input-field>
+        <input-field type="single-select">
+            <name>b4Layout</name>
+            <label>Anordnung</label>
+            <label lang="de-DE">Anordnung</label>
+            <options>
+                <option>
+                    <id>center</id>
+                    <name>Mittig: Text und Knopf nebeneinander</name>
+                    <name lang="de-DE">Mittig: Text und Knopf nebeneinander</name>
+                </option>
+                <option>
+                    <id>left</id>
+                    <name>Linksbündig</name>
+                    <name lang="de-DE">Linksbündig</name>
+                </option>
+                <option>
+                    <id>split</id>
+                    <name>Text links, Knopf rechts</name>
+                    <name lang="de-DE">Text links, Knopf rechts</name>
+                </option>
+                <option>
+                    <id>stack</id>
+                    <name>Mittig: Knopf unter dem Text</name>
+                    <name lang="de-DE">Mittig: Knopf unter dem Text</name>
+                </option>
+            </options>
+            <defaultValue>center</defaultValue>
+        </input-field>
+        <input-field type="single-select">
+            <name>b4Preset</name>
+            <label>Farbvorlage</label>
+            <label lang="de-DE">Farbvorlage</label>
+            <options>
+                <option>
+                    <id>own</id>
+                    <name>Eigene Farben (Felder unten)</name>
+                    <name lang="de-DE">Eigene Farben (Felder unten)</name>
+                </option>
+                <option>
+                    <id>orange</id>
+                    <name>Orange</name>
+                    <name lang="de-DE">Orange</name>
+                </option>
+                <option>
+                    <id>anthrazit</id>
+                    <name>Anthrazit</name>
+                    <name lang="de-DE">Anthrazit</name>
+                </option>
+                <option>
+                    <id>blau</id>
+                    <name>Blau</name>
+                    <name lang="de-DE">Blau</name>
+                </option>
+                <option>
+                    <id>gruen</id>
+                    <name>Grün</name>
+                    <name lang="de-DE">Grün</name>
+                </option>
+                <option>
+                    <id>rot</id>
+                    <name>Rot</name>
+                    <name lang="de-DE">Rot</name>
+                </option>
+                <option>
+                    <id>hell</id>
+                    <name>Hell</name>
+                    <name lang="de-DE">Hell</name>
+                </option>
+            </options>
+            <defaultValue>own</defaultValue>
+        </input-field>
+        <input-field type="single-select">
+            <name>b4Gradient</name>
+            <label>Verlauf</label>
+            <label lang="de-DE">Verlauf</label>
+            <options>
+                <option>
+                    <id>middle</id>
+                    <name>Verlauf: außen Farbe 1, Mitte Farbe 2</name>
+                    <name lang="de-DE">Verlauf: außen Farbe 1, Mitte Farbe 2</name>
+                </option>
+                <option>
+                    <id>horizontal</id>
+                    <name>Verlauf von links nach rechts</name>
+                    <name lang="de-DE">Verlauf von links nach rechts</name>
+                </option>
+                <option>
+                    <id>diagonal</id>
+                    <name>Verlauf schräg</name>
+                    <name lang="de-DE">Verlauf schräg</name>
+                </option>
+                <option>
+                    <id>vertical</id>
+                    <name>Verlauf von oben nach unten</name>
+                    <name lang="de-DE">Verlauf von oben nach unten</name>
+                </option>
+                <option>
+                    <id>none</id>
+                    <name>Kein Verlauf (nur Farbe 1)</name>
+                    <name lang="de-DE">Kein Verlauf (nur Farbe 1)</name>
+                </option>
+            </options>
+            <defaultValue>middle</defaultValue>
+        </input-field>
+        <input-field type="colorpicker">
+            <name>b4Color1</name>
+            <label>Hintergrundfarbe 1</label>
+            <label lang="de-DE">Hintergrundfarbe 1</label>
+            <defaultValue>#ff9d24</defaultValue>
+        </input-field>
+        <input-field type="colorpicker">
+            <name>b4Color2</name>
+            <label>Hintergrundfarbe 2 (für den Verlauf)</label>
+            <label lang="de-DE">Hintergrundfarbe 2 (für den Verlauf)</label>
+            <defaultValue>#ff7a00</defaultValue>
+        </input-field>
+        <input-field type="colorpicker">
+            <name>b4TextColor</name>
+            <label>Schriftfarbe</label>
+            <label lang="de-DE">Schriftfarbe</label>
+            <helpText>Achte auf guten Kontrast: dunkle Schrift auf hellem Grund oder umgekehrt.</helpText>
+            <helpText lang="de-DE">Achte auf guten Kontrast: dunkle Schrift auf hellem Grund oder umgekehrt.</helpText>
+            <defaultValue>#1a1a2b</defaultValue>
+        </input-field>
+        <input-field type="colorpicker">
+            <name>b4ButtonBg</name>
+            <label>Knopf-Farbe</label>
+            <label lang="de-DE">Knopf-Farbe</label>
+            <defaultValue>#1a1a2b</defaultValue>
+        </input-field>
+        <input-field type="colorpicker">
+            <name>b4ButtonColor</name>
+            <label>Knopf-Schrift</label>
+            <label lang="de-DE">Knopf-Schrift</label>
+            <defaultValue>#ffffff</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>b4Closable</name>
+            <label>Besucher dürfen das Banner schließen</label>
+            <label lang="de-DE">Besucher dürfen das Banner schließen</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+    </card>
+    <card>
+        <title>Banner 5</title>
+        <title lang="de-DE">Banner 5</title>
+        <input-field type="bool">
+            <name>b5Active</name>
+            <label>Banner anzeigen</label>
+            <label lang="de-DE">Banner anzeigen</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="text">
+            <name>b5Prefix</name>
+            <label>Fetter Anfang</label>
+            <label lang="de-DE">Fetter Anfang</label>
+            <defaultValue></defaultValue>
+        </input-field>
+        <input-field type="textarea">
+            <name>b5Text</name>
+            <label>Text</label>
+            <label lang="de-DE">Text</label>
+            <defaultValue></defaultValue>
+        </input-field>
+        <input-field type="text">
+            <name>b5ButtonLabel</name>
+            <label>Knopf-Beschriftung (leer = kein Knopf)</label>
+            <label lang="de-DE">Knopf-Beschriftung (leer = kein Knopf)</label>
+            <defaultValue></defaultValue>
+        </input-field>
+        <input-field type="text">
+            <name>b5ButtonUrl</name>
+            <label>Knopf-Link</label>
+            <label lang="de-DE">Knopf-Link</label>
+            <helpText>Erlaubt: https://…, ein Pfad wie /kontakt, mailto: oder tel:. Alles andere zeigt keinen Knopf.</helpText>
+            <helpText lang="de-DE">Erlaubt: https://…, ein Pfad wie /kontakt, mailto: oder tel:. Alles andere zeigt keinen Knopf.</helpText>
+            <defaultValue></defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>b5ButtonNewTab</name>
+            <label>Link in neuem Tab öffnen</label>
+            <label lang="de-DE">Link in neuem Tab öffnen</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="datetime">
+            <name>b5Start</name>
+            <label>Zeigen ab (leer = sofort)</label>
+            <label lang="de-DE">Zeigen ab (leer = sofort)</label>
+        </input-field>
+        <input-field type="datetime">
+            <name>b5End</name>
+            <label>Zeigen bis (leer = dauerhaft)</label>
+            <label lang="de-DE">Zeigen bis (leer = dauerhaft)</label>
+        </input-field>
+        <input-field type="single-select">
+            <name>b5Position</name>
+            <label>Wo soll das Banner erscheinen?</label>
+            <label lang="de-DE">Wo soll das Banner erscheinen?</label>
+            <options>
+                <option>
+                    <id>above_footer</id>
+                    <name>Direkt über dem Footer</name>
+                    <name lang="de-DE">Direkt über dem Footer</name>
+                </option>
+                <option>
+                    <id>below_header</id>
+                    <name>Unter dem Header (Menü)</name>
+                    <name lang="de-DE">Unter dem Header (Menü)</name>
+                </option>
+                <option>
+                    <id>top</id>
+                    <name>Ganz oben auf der Seite</name>
+                    <name lang="de-DE">Ganz oben auf der Seite</name>
+                </option>
+                <option>
+                    <id>bottom_fixed</id>
+                    <name>Unten am Bildschirm festgeklebt</name>
+                    <name lang="de-DE">Unten am Bildschirm festgeklebt</name>
+                </option>
+                <option>
+                    <id>none</id>
+                    <name>Nicht automatisch (nur selbst platzieren)</name>
+                    <name lang="de-DE">Nicht automatisch (nur selbst platzieren)</name>
+                </option>
+            </options>
+            <defaultValue>above_footer</defaultValue>
+        </input-field>
+        <input-field type="single-select">
+            <name>b5Visibility</name>
+            <label>Auf welchen Seiten?</label>
+            <label lang="de-DE">Auf welchen Seiten?</label>
+            <options>
+                <option>
+                    <id>all</id>
+                    <name>Auf allen Seiten</name>
+                    <name lang="de-DE">Auf allen Seiten</name>
+                </option>
+                <option>
+                    <id>home</id>
+                    <name>Nur auf der Startseite</name>
+                    <name lang="de-DE">Nur auf der Startseite</name>
+                </option>
+                <option>
+                    <id>no_checkout</id>
+                    <name>Überall außer Warenkorb und Kasse</name>
+                    <name lang="de-DE">Überall außer Warenkorb und Kasse</name>
+                </option>
+            </options>
+            <defaultValue>all</defaultValue>
+        </input-field>
+        <input-field type="single-select">
+            <name>b5Layout</name>
+            <label>Anordnung</label>
+            <label lang="de-DE">Anordnung</label>
+            <options>
+                <option>
+                    <id>center</id>
+                    <name>Mittig: Text und Knopf nebeneinander</name>
+                    <name lang="de-DE">Mittig: Text und Knopf nebeneinander</name>
+                </option>
+                <option>
+                    <id>left</id>
+                    <name>Linksbündig</name>
+                    <name lang="de-DE">Linksbündig</name>
+                </option>
+                <option>
+                    <id>split</id>
+                    <name>Text links, Knopf rechts</name>
+                    <name lang="de-DE">Text links, Knopf rechts</name>
+                </option>
+                <option>
+                    <id>stack</id>
+                    <name>Mittig: Knopf unter dem Text</name>
+                    <name lang="de-DE">Mittig: Knopf unter dem Text</name>
+                </option>
+            </options>
+            <defaultValue>center</defaultValue>
+        </input-field>
+        <input-field type="single-select">
+            <name>b5Preset</name>
+            <label>Farbvorlage</label>
+            <label lang="de-DE">Farbvorlage</label>
+            <options>
+                <option>
+                    <id>own</id>
+                    <name>Eigene Farben (Felder unten)</name>
+                    <name lang="de-DE">Eigene Farben (Felder unten)</name>
+                </option>
+                <option>
+                    <id>orange</id>
+                    <name>Orange</name>
+                    <name lang="de-DE">Orange</name>
+                </option>
+                <option>
+                    <id>anthrazit</id>
+                    <name>Anthrazit</name>
+                    <name lang="de-DE">Anthrazit</name>
+                </option>
+                <option>
+                    <id>blau</id>
+                    <name>Blau</name>
+                    <name lang="de-DE">Blau</name>
+                </option>
+                <option>
+                    <id>gruen</id>
+                    <name>Grün</name>
+                    <name lang="de-DE">Grün</name>
+                </option>
+                <option>
+                    <id>rot</id>
+                    <name>Rot</name>
+                    <name lang="de-DE">Rot</name>
+                </option>
+                <option>
+                    <id>hell</id>
+                    <name>Hell</name>
+                    <name lang="de-DE">Hell</name>
+                </option>
+            </options>
+            <defaultValue>own</defaultValue>
+        </input-field>
+        <input-field type="single-select">
+            <name>b5Gradient</name>
+            <label>Verlauf</label>
+            <label lang="de-DE">Verlauf</label>
+            <options>
+                <option>
+                    <id>middle</id>
+                    <name>Verlauf: außen Farbe 1, Mitte Farbe 2</name>
+                    <name lang="de-DE">Verlauf: außen Farbe 1, Mitte Farbe 2</name>
+                </option>
+                <option>
+                    <id>horizontal</id>
+                    <name>Verlauf von links nach rechts</name>
+                    <name lang="de-DE">Verlauf von links nach rechts</name>
+                </option>
+                <option>
+                    <id>diagonal</id>
+                    <name>Verlauf schräg</name>
+                    <name lang="de-DE">Verlauf schräg</name>
+                </option>
+                <option>
+                    <id>vertical</id>
+                    <name>Verlauf von oben nach unten</name>
+                    <name lang="de-DE">Verlauf von oben nach unten</name>
+                </option>
+                <option>
+                    <id>none</id>
+                    <name>Kein Verlauf (nur Farbe 1)</name>
+                    <name lang="de-DE">Kein Verlauf (nur Farbe 1)</name>
+                </option>
+            </options>
+            <defaultValue>middle</defaultValue>
+        </input-field>
+        <input-field type="colorpicker">
+            <name>b5Color1</name>
+            <label>Hintergrundfarbe 1</label>
+            <label lang="de-DE">Hintergrundfarbe 1</label>
+            <defaultValue>#ff9d24</defaultValue>
+        </input-field>
+        <input-field type="colorpicker">
+            <name>b5Color2</name>
+            <label>Hintergrundfarbe 2 (für den Verlauf)</label>
+            <label lang="de-DE">Hintergrundfarbe 2 (für den Verlauf)</label>
+            <defaultValue>#ff7a00</defaultValue>
+        </input-field>
+        <input-field type="colorpicker">
+            <name>b5TextColor</name>
+            <label>Schriftfarbe</label>
+            <label lang="de-DE">Schriftfarbe</label>
+            <helpText>Achte auf guten Kontrast: dunkle Schrift auf hellem Grund oder umgekehrt.</helpText>
+            <helpText lang="de-DE">Achte auf guten Kontrast: dunkle Schrift auf hellem Grund oder umgekehrt.</helpText>
+            <defaultValue>#1a1a2b</defaultValue>
+        </input-field>
+        <input-field type="colorpicker">
+            <name>b5ButtonBg</name>
+            <label>Knopf-Farbe</label>
+            <label lang="de-DE">Knopf-Farbe</label>
+            <defaultValue>#1a1a2b</defaultValue>
+        </input-field>
+        <input-field type="colorpicker">
+            <name>b5ButtonColor</name>
+            <label>Knopf-Schrift</label>
+            <label lang="de-DE">Knopf-Schrift</label>
+            <defaultValue>#ffffff</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>b5Closable</name>
             <label>Besucher dürfen das Banner schließen</label>
             <label lang="de-DE">Besucher dürfen das Banner schließen</label>
             <defaultValue>false</defaultValue>

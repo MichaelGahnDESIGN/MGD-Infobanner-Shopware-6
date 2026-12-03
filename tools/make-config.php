@@ -34,7 +34,7 @@ foreach (Config::presets() as $k => $p) {
 }
 $d = Config::defaults();
 $out = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xsi:noNamespaceSchemaLocation=\"https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd\">\n";
-for ($n = 1; $n <= 3; $n++) {
+for ($n = 1; $n <= 5; $n++) {
     $ex = $n === 1 ? AdminForm::blank(true) : $d;
     $b = "b$n";
     $out .= "    <card>\n        <title>Banner $n</title>\n        <title lang=\"de-DE\">Banner $n</title>\n";
@@ -44,6 +44,8 @@ for ($n = 1; $n <= 3; $n++) {
     $out .= $field('text', "{$b}ButtonLabel", 'Knopf-Beschriftung (leer = kein Knopf)', $ex['button_label']);
     $out .= $field('text', "{$b}ButtonUrl", 'Knopf-Link', $ex['button_url'], 'Erlaubt: https://…, ein Pfad wie /kontakt, mailto: oder tel:. Alles andere zeigt keinen Knopf.');
     $out .= $field('bool', "{$b}ButtonNewTab", 'Link in neuem Tab öffnen', 'false');
+    $out .= $field('datetime', "{$b}Start", 'Zeigen ab (leer = sofort)');
+    $out .= $field('datetime', "{$b}End", 'Zeigen bis (leer = dauerhaft)');
     $out .= $select("{$b}Position", 'Wo soll das Banner erscheinen?', AdminForm::LABELS['position'], 'above_footer');
     $out .= $select("{$b}Visibility", 'Auf welchen Seiten?', AdminForm::LABELS['visibility'], 'all');
     $out .= $select("{$b}Layout", 'Anordnung', AdminForm::LABELS['layout'], 'center');

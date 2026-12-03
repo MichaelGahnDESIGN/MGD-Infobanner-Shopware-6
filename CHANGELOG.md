@@ -1,5 +1,12 @@
 # Änderungen
 
+## [1.1.0] - 2026-12-03
+
+- Neu: Zeitraum je Banner („Zeigen ab“ und „Zeigen bis“). Beide leer = dauerhaft.
+- Besser: Banner „Ganz oben“ und „Unten festgeklebt“ vertragen sich mit festen Menüs (z. B. Divi) und schwebenden Knöpfen (Glocke, Bedienhilfe).
+- Neu: 5 statt 3 globale Banner, Zeitraum auch im Erlebniswelten-Element (deutsche Zeit).
+- Behoben: Das Plugin zeigt sich unter „Weitere Plugins“ nicht mehr selbst.
+
 ## [1.0.0] - 2026-12-03
 
 - Erste Version.

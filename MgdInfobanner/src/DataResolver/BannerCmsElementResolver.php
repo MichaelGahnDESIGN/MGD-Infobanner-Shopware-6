@@ -34,6 +34,6 @@ class BannerCmsElementResolver extends AbstractCmsElementResolver
         foreach ($slot->getFieldConfig() as $field) {
             $fields[$field->getName()] = $field->getValue();
         }
-        $slot->setData(new BannerStruct(Renderer::render(BannerConfig::banner($fields))));
+        $slot->setData(new BannerStruct(Renderer::render(BannerConfig::banner($fields), false, time(), new \DateTimeZone(BannerConfig::ZONE))));
     }
 }

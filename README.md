@@ -20,7 +20,7 @@ Du kannst einstellen:
 
 ## Installieren
 
-1. Lade die Datei `MgdInfobanner-1.0.0.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-Shopware-6/releases
+1. Lade die Datei `MgdInfobanner-1.1.0.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-Shopware-6/releases
 2. Öffne im Shopware-Admin **Erweiterungen → Meine Erweiterungen → Erweiterung hochladen**.
 3. Wähle die ZIP-Datei aus, klicke auf **Installieren** und dann auf **Aktivieren**.
 4. Leere danach den Cache (**Einstellungen → System → Caches & Indizes**).
@@ -31,7 +31,7 @@ Du kannst einstellen:
 2. Bei **Banner 1** ist das Beispiel schon ausgefüllt. Ändere Text und Link.
 3. Schalte **Banner anzeigen** ein, wähle den Platz und speichere.
 
-Hier gibt es 3 Banner.
+Hier gibt es 5 Banner.
 
 ## Weg 2: Banner an einer bestimmten Stelle (Erlebniswelten)
 
@@ -40,6 +40,19 @@ Hier gibt es 3 Banner.
    (Oder tausche in einem vorhandenen Block das Element gegen **MGD Infobanner**.)
 3. Klicke beim Element auf das Zahnrad und gib Text, Link und Farben ein.
 4. Speichere das Layout.
+
+## Zeitraum: dauerhaft oder von bis
+
+Du kannst mehrere Banner anlegen. Jedes hat seinen eigenen Zeitraum.
+
+- **Beide Felder leer:** Das Banner bleibt dauerhaft.
+- **Nur „ab“:** Es erscheint ab diesem Zeitpunkt.
+- **Nur „bis“:** Es verschwindet nach diesem Zeitpunkt.
+- In den Plugin-Einstellungen und im Erlebniswelten-Element gibt es die Felder **Zeigen ab** und **Zeigen bis**.
+- Im Erlebniswelten-Element gilt deutsche Zeit.
+- Du kannst 5 Banner für alle Seiten anlegen und beliebig viele als Erlebniswelten-Element.
+
+Nutzt dein Shop einen Zwischenspeicher, der Seiten länger als einen Tag aufhebt, leere ihn, wenn ein neues Banner pünktlich erscheinen soll.
 
 ## Welche Links sind erlaubt?
 

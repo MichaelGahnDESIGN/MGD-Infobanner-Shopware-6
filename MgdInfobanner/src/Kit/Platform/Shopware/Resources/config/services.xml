@@ -19,7 +19,7 @@
             <argument>mgd-infobanner-shopware</argument>
             <argument>MgdInfobanner</argument>
             <argument>MGD Infobanner</argument>
-            <argument>mgd-infobanner-shopware</argument>
+            <argument>plugin-infobanner-shopware</argument>
             <argument>false</argument>
         </service>
         <!-- tägliche Aktiv-Meldung, Shopware hat keinen WP-Cron -->

@@ -11,12 +11,14 @@ use Mgd\Infobanner\Core\Config;
  */
 final class BannerConfig
 {
-    public const SLOTS = 3;
+    public const SLOTS = 5;
+    // Zeiten ohne Angabe = deutsche Zeit
+    public const ZONE = 'Europe/Berlin';
 
     // Shopware Feldname > Banner Feld
     private const MAP = [
         'Active' => 'active', 'Position' => 'position', 'Visibility' => 'visibility', 'Layout' => 'layout', 'Prefix' => 'prefix', 'Text' => 'text',
-        'ButtonLabel' => 'button_label', 'ButtonUrl' => 'button_url', 'ButtonNewTab' => 'button_new_tab', 'Closable' => 'closable',
+        'ButtonLabel' => 'button_label', 'ButtonUrl' => 'button_url', 'ButtonNewTab' => 'button_new_tab', 'Closable' => 'closable', 'Start' => 'start', 'End' => 'end',
         'Gradient' => 'gradient', 'Color1' => 'color1', 'Color2' => 'color2', 'TextColor' => 'text_color', 'ButtonBg' => 'button_bg', 'ButtonColor' => 'button_color',
     ];
 

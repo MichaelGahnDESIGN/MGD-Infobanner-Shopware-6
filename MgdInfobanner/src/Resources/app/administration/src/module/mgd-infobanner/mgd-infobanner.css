@@ -4,3 +4,5 @@
 .mgdib-cms--mini{justify-content:center;padding:10px;font-size:12px;}
 .mgdib-cms-color{display:flex;align-items:center;gap:10px;margin:0 0 12px;}
 .mgdib-cms-color input{width:56px;height:36px;padding:2px;}
+.mgdib-cms-date{display:flex;flex-direction:column;gap:4px;margin:0 0 12px;}
+.mgdib-cms-date input{min-height:44px;padding:6px 10px;}

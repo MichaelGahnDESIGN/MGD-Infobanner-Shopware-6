@@ -29,4 +29,5 @@ vmFake.colors = view.computed.colors.call(vmFake);
 ok(vmFake.colors.color1 === '#ff9d24', 'kaputte Farbe kommt nicht in die Vorschau');
 const form = comps['sw-cms-el-config-mgd-infobanner'].data();
 ok(form.layouts.every((o) => o.id && o.label) && form.presets[0].id === 'own', 'Auswahllisten');
+ok(d.start.value === '' && d.end.value === '' && comps['sw-cms-el-config-mgd-infobanner'].template.includes('type="datetime-local"'), 'Zeitraum im Element');
 console.log('OK ' + n + ' Tests');
