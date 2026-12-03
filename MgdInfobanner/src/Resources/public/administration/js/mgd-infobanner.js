@@ -170,13 +170,13 @@ Shopware.Service('cmsService').registerCmsBlock({
 
     var STYLE = [
         '.mgd-kit-sw p{margin:0 0 10px;line-height:1.5}',
-        '.mgd-kit-sw .mgd-kit-note{padding:12px;border:1px solid var(--mgd-ui-warning-border,#ffd21f);border-radius:10px;background:var(--mgd-ui-warning-bg,#fff3b0);color:var(--mgd-ui-text,#1f2d3d)}',
-        '.mgd-kit-sw .mgd-kit-error{padding:12px;border:1px solid var(--mgd-ui-danger,#b91c1c);border-radius:10px;background:var(--mgd-ui-danger-bg,#fef2f2);color:var(--mgd-ui-text,#1f2d3d)}',
-        '.mgd-kit-sw .mgd-kit-ok{padding:12px;border:1px solid var(--mgd-ui-success,#15803d);border-radius:10px;background:var(--mgd-ui-success-bg,#f0fdf4);color:var(--mgd-ui-text,#1f2d3d)}',
+        '.mgd-kit-sw .mgd-kit-note{padding:12px;border:1px solid var(--mgd-ui-warning-border,#ffd21f);border-radius:10px;background:var(--mgd-ui-warning-bg,#fff3b0);color:var(--mgd-ui-text,#2b2b2b)}',
+        '.mgd-kit-sw .mgd-kit-error{padding:12px;border:1px solid var(--mgd-ui-danger,#b91c1c);border-radius:10px;background:var(--mgd-ui-danger-bg,#fef2f2);color:var(--mgd-ui-text,#2b2b2b)}',
+        '.mgd-kit-sw .mgd-kit-ok{padding:12px;border:1px solid var(--mgd-ui-success,#15803d);border-radius:10px;background:var(--mgd-ui-success-bg,#f0fdf4);color:var(--mgd-ui-text,#2b2b2b)}',
         '.mgd-kit-sw ol{margin:0 0 10px 20px}',
-        '.mgd-kit-sw .mgd-kit-small{font-size:13px;color:#3d4c5c}',
+        '.mgd-kit-sw .mgd-kit-small{font-size:13px;color:#555555}',
         '.mgd-kit-sw label{display:block;margin:0 0 6px;font-weight:600}',
-        '.mgd-kit-sw input[type=password]{width:100%;max-width:420px;min-height:44px;padding:8px;border:1px solid #6b7c8d;border-radius:4px}',
+        '.mgd-kit-sw input[type=password]{width:100%;max-width:420px;min-height:44px;padding:8px;border:1px solid #8a8a8a;border-radius:4px}',
         // Vue 2 kann kein template mit key > Wrapper-span trägt die Hero-Position
         '.mgd-kit-sw span.mgd-kit-catalog__hero-icon{display:block;width:94px;height:94px;overflow:hidden}',
         '.mgd-kit-sw span.mgd-kit-catalog__hero-icon>*{display:block;width:100%;height:100%}',
@@ -931,11 +931,11 @@ Shopware.Service('cmsService').registerCmsBlock({
     done: "Fertig",
     cancel: "Abbrechen",
     clear: "Leeren",
-    invalid: "Bitte eine Farbe wie #1A2B3C eingeben.",
+    invalid: "Bitte eine Farbe wie #CE1517 eingeben.",
     none: "keine",
   };
   // Schnellwahl nur Vorschläge (Rot/Anthrazit/Grau statt Gold/Dunkelgrün, Kit 1.22), Kunde wählt weiter frei jede Farbe
-  const QUICK = ["#000000", "#FFFFFF", "#CE1517", "#25262A", "#555555", "#B73843", "#2271B1", "#00A32A", "#8C5BD6", "#F0F0F1"];
+  const QUICK = ["#000000", "#FFFFFF", "#CE1517", "#25262A", "#555555", "#B73843", "#8A8A8A", "#F0F0F1"];
   const MAX_MINE = 24;
   const MAX_RECENT = 8;
   const HEX_RE = /^#[0-9A-F]{6}$/;
@@ -1371,7 +1371,7 @@ Shopware.Service('cmsService').registerCmsBlock({
         name: MODULE,
         title: 'MGD Infobanner',
         description: 'Updates, weitere Plugins und Einstellungen',
-        color: '#1f2d3d',
+        color: '#2b2b2b',
         icon: 'regular-cog',
         routes: {
             index: { component: MODULE + '-page', path: 'index', meta: { parentPath: 'sw.settings.index.plugins', privilege: 'system_config:read' } }
