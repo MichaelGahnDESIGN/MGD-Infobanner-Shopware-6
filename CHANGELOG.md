@@ -1,5 +1,9 @@
 # Änderungen
 
+## [1.2.0] - 2026-12-03
+
+- Neu: Viel genauere Seiten-Auswahl: mehrere Seitenarten gleichzeitig (Startseite, Artikel, Kategorien, Kundenkonto, Warenkorb und Kasse), bestimmte Seiten zeigen oder ausschließen. Die alte Einstellung wird übernommen.
+
 ## [1.1.0] - 2026-12-03
 
 - Neu: Zeitraum je Banner („Zeigen ab“ und „Zeigen bis“). Beide leer = dauerhaft.

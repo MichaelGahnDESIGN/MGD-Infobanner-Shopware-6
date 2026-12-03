@@ -17,7 +17,7 @@ $ok = static function (bool $c, string $what) use (&$n): void {
     }
     $n++;
 };
-$html = static fn (array $config, bool $home = false, bool $checkout = false) => Placement::collect(BannerConfig::globals($config), $home, $checkout);
+$html = static fn (array $config, bool $home = false, bool $checkout = false) => Placement::collect(BannerConfig::globals($config), ['types' => array_keys(array_filter(['home' => $home, 'checkout' => $checkout])), 'path' => '/']);
 
 $ok(implode('', $html([])) === '', 'ohne Einstellungen nix sichtbar');
 $base = ['b1Active' => true, 'b1Prefix' => 'Neu:', 'b1Text' => 'Hallo <script>', 'b1ButtonLabel' => 'Support', 'b1ButtonUrl' => '/kontakt', 'b1Position' => 'above_footer'];

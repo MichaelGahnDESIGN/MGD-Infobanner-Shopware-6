@@ -17,7 +17,7 @@ final class BannerConfig
 
     // Shopware Feldname > Banner Feld
     private const MAP = [
-        'Active' => 'active', 'Position' => 'position', 'Visibility' => 'visibility', 'Layout' => 'layout', 'Prefix' => 'prefix', 'Text' => 'text',
+        'Active' => 'active', 'Position' => 'position', 'Visibility' => 'visibility', 'ShowOn' => 'show_on', 'ShowPaths' => 'show_paths', 'HideOn' => 'hide_on', 'HidePaths' => 'hide_paths', 'Layout' => 'layout', 'Prefix' => 'prefix', 'Text' => 'text',
         'ButtonLabel' => 'button_label', 'ButtonUrl' => 'button_url', 'ButtonNewTab' => 'button_new_tab', 'Closable' => 'closable', 'Start' => 'start', 'End' => 'end',
         'Gradient' => 'gradient', 'Color1' => 'color1', 'Color2' => 'color2', 'TextColor' => 'text_color', 'ButtonBg' => 'button_bg', 'ButtonColor' => 'button_color',
     ];
@@ -57,6 +57,12 @@ final class BannerConfig
             if (isset($fields[$from])) {
                 $data[$to] = $fields[$from];
             }
+        }
+        // noch nie neu gespeichert > alte Einstellung "Auf welchen Seiten" gilt weiter
+        if (($data['show_on'] ?? []) === [] && ($data['hide_on'] ?? []) === [] && ($data['show_paths'] ?? '') === '' && ($data['hide_paths'] ?? '') === '') {
+            unset($data['show_on'], $data['hide_on']);
+        } else {
+            $data += ['show_on' => []];
         }
         $preset = Config::presets()[is_string($fields['preset'] ?? null) ? $fields['preset'] : ''] ?? null;
         if ($preset !== null) {

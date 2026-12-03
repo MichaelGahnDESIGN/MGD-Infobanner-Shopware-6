@@ -85,28 +85,88 @@
             </options>
             <defaultValue>above_footer</defaultValue>
         </input-field>
-        <input-field type="single-select">
-            <name>b1Visibility</name>
-            <label>Auf welchen Seiten?</label>
-            <label lang="de-DE">Auf welchen Seiten?</label>
+        <input-field type="multi-select">
+            <name>b1ShowOn</name>
+            <label>Hier zeigen (nichts gewählt = alle Seiten)</label>
+            <label lang="de-DE">Hier zeigen (nichts gewählt = alle Seiten)</label>
             <options>
                 <option>
                     <id>all</id>
-                    <name>Auf allen Seiten</name>
-                    <name lang="de-DE">Auf allen Seiten</name>
+                    <name>Alle Seiten</name>
+                    <name lang="de-DE">Alle Seiten</name>
                 </option>
                 <option>
                     <id>home</id>
-                    <name>Nur auf der Startseite</name>
-                    <name lang="de-DE">Nur auf der Startseite</name>
+                    <name>Startseite</name>
+                    <name lang="de-DE">Startseite</name>
                 </option>
                 <option>
-                    <id>no_checkout</id>
-                    <name>Überall außer Warenkorb und Kasse</name>
-                    <name lang="de-DE">Überall außer Warenkorb und Kasse</name>
+                    <id>product</id>
+                    <name>Artikel-Seiten</name>
+                    <name lang="de-DE">Artikel-Seiten</name>
+                </option>
+                <option>
+                    <id>category</id>
+                    <name>Kategorie- und Inhalts-Seiten</name>
+                    <name lang="de-DE">Kategorie- und Inhalts-Seiten</name>
+                </option>
+                <option>
+                    <id>account</id>
+                    <name>Kundenkonto und Anmeldung</name>
+                    <name lang="de-DE">Kundenkonto und Anmeldung</name>
+                </option>
+                <option>
+                    <id>checkout</id>
+                    <name>Warenkorb und Kasse</name>
+                    <name lang="de-DE">Warenkorb und Kasse</name>
                 </option>
             </options>
-            <defaultValue>all</defaultValue>
+        </input-field>
+        <input-field type="textarea">
+            <name>b1ShowPaths</name>
+            <label>Zusätzlich auf bestimmten Seiten</label>
+            <label lang="de-DE">Zusätzlich auf bestimmten Seiten</label>
+            <helpText>Eine Adresse pro Zeile, zum Beispiel /kontakt. Ein Stern am Ende wie /sale/* gilt für alles darunter. Dann „Alle Seiten“ oben nicht wählen.</helpText>
+            <helpText lang="de-DE">Eine Adresse pro Zeile, zum Beispiel /kontakt. Ein Stern am Ende wie /sale/* gilt für alles darunter. Dann „Alle Seiten“ oben nicht wählen.</helpText>
+        </input-field>
+        <input-field type="multi-select">
+            <name>b1HideOn</name>
+            <label>Hier nie zeigen</label>
+            <label lang="de-DE">Hier nie zeigen</label>
+            <options>
+                <option>
+                    <id>home</id>
+                    <name>Startseite</name>
+                    <name lang="de-DE">Startseite</name>
+                </option>
+                <option>
+                    <id>product</id>
+                    <name>Artikel-Seiten</name>
+                    <name lang="de-DE">Artikel-Seiten</name>
+                </option>
+                <option>
+                    <id>category</id>
+                    <name>Kategorie- und Inhalts-Seiten</name>
+                    <name lang="de-DE">Kategorie- und Inhalts-Seiten</name>
+                </option>
+                <option>
+                    <id>account</id>
+                    <name>Kundenkonto und Anmeldung</name>
+                    <name lang="de-DE">Kundenkonto und Anmeldung</name>
+                </option>
+                <option>
+                    <id>checkout</id>
+                    <name>Warenkorb und Kasse</name>
+                    <name lang="de-DE">Warenkorb und Kasse</name>
+                </option>
+            </options>
+        </input-field>
+        <input-field type="textarea">
+            <name>b1HidePaths</name>
+            <label>Bestimmte Seiten ausschließen</label>
+            <label lang="de-DE">Bestimmte Seiten ausschließen</label>
+            <helpText>Eine Adresse pro Zeile. Ausschließen gewinnt immer.</helpText>
+            <helpText lang="de-DE">Eine Adresse pro Zeile. Ausschließen gewinnt immer.</helpText>
         </input-field>
         <input-field type="single-select">
             <name>b1Layout</name>
@@ -335,28 +395,88 @@
             </options>
             <defaultValue>above_footer</defaultValue>
         </input-field>
-        <input-field type="single-select">
-            <name>b2Visibility</name>
-            <label>Auf welchen Seiten?</label>
-            <label lang="de-DE">Auf welchen Seiten?</label>
+        <input-field type="multi-select">
+            <name>b2ShowOn</name>
+            <label>Hier zeigen (nichts gewählt = alle Seiten)</label>
+            <label lang="de-DE">Hier zeigen (nichts gewählt = alle Seiten)</label>
             <options>
                 <option>
                     <id>all</id>
-                    <name>Auf allen Seiten</name>
-                    <name lang="de-DE">Auf allen Seiten</name>
+                    <name>Alle Seiten</name>
+                    <name lang="de-DE">Alle Seiten</name>
                 </option>
                 <option>
                     <id>home</id>
-                    <name>Nur auf der Startseite</name>
-                    <name lang="de-DE">Nur auf der Startseite</name>
+                    <name>Startseite</name>
+                    <name lang="de-DE">Startseite</name>
                 </option>
                 <option>
-                    <id>no_checkout</id>
-                    <name>Überall außer Warenkorb und Kasse</name>
-                    <name lang="de-DE">Überall außer Warenkorb und Kasse</name>
+                    <id>product</id>
+                    <name>Artikel-Seiten</name>
+                    <name lang="de-DE">Artikel-Seiten</name>
+                </option>
+                <option>
+                    <id>category</id>
+                    <name>Kategorie- und Inhalts-Seiten</name>
+                    <name lang="de-DE">Kategorie- und Inhalts-Seiten</name>
+                </option>
+                <option>
+                    <id>account</id>
+                    <name>Kundenkonto und Anmeldung</name>
+                    <name lang="de-DE">Kundenkonto und Anmeldung</name>
+                </option>
+                <option>
+                    <id>checkout</id>
+                    <name>Warenkorb und Kasse</name>
+                    <name lang="de-DE">Warenkorb und Kasse</name>
                 </option>
             </options>
-            <defaultValue>all</defaultValue>
+        </input-field>
+        <input-field type="textarea">
+            <name>b2ShowPaths</name>
+            <label>Zusätzlich auf bestimmten Seiten</label>
+            <label lang="de-DE">Zusätzlich auf bestimmten Seiten</label>
+            <helpText>Eine Adresse pro Zeile, zum Beispiel /kontakt. Ein Stern am Ende wie /sale/* gilt für alles darunter. Dann „Alle Seiten“ oben nicht wählen.</helpText>
+            <helpText lang="de-DE">Eine Adresse pro Zeile, zum Beispiel /kontakt. Ein Stern am Ende wie /sale/* gilt für alles darunter. Dann „Alle Seiten“ oben nicht wählen.</helpText>
+        </input-field>
+        <input-field type="multi-select">
+            <name>b2HideOn</name>
+            <label>Hier nie zeigen</label>
+            <label lang="de-DE">Hier nie zeigen</label>
+            <options>
+                <option>
+                    <id>home</id>
+                    <name>Startseite</name>
+                    <name lang="de-DE">Startseite</name>
+                </option>
+                <option>
+                    <id>product</id>
+                    <name>Artikel-Seiten</name>
+                    <name lang="de-DE">Artikel-Seiten</name>
+                </option>
+                <option>
+                    <id>category</id>
+                    <name>Kategorie- und Inhalts-Seiten</name>
+                    <name lang="de-DE">Kategorie- und Inhalts-Seiten</name>
+                </option>
+                <option>
+                    <id>account</id>
+                    <name>Kundenkonto und Anmeldung</name>
+                    <name lang="de-DE">Kundenkonto und Anmeldung</name>
+                </option>
+                <option>
+                    <id>checkout</id>
+                    <name>Warenkorb und Kasse</name>
+                    <name lang="de-DE">Warenkorb und Kasse</name>
+                </option>
+            </options>
+        </input-field>
+        <input-field type="textarea">
+            <name>b2HidePaths</name>
+            <label>Bestimmte Seiten ausschließen</label>
+            <label lang="de-DE">Bestimmte Seiten ausschließen</label>
+            <helpText>Eine Adresse pro Zeile. Ausschließen gewinnt immer.</helpText>
+            <helpText lang="de-DE">Eine Adresse pro Zeile. Ausschließen gewinnt immer.</helpText>
         </input-field>
         <input-field type="single-select">
             <name>b2Layout</name>
@@ -585,28 +705,88 @@
             </options>
             <defaultValue>above_footer</defaultValue>
         </input-field>
-        <input-field type="single-select">
-            <name>b3Visibility</name>
-            <label>Auf welchen Seiten?</label>
-            <label lang="de-DE">Auf welchen Seiten?</label>
+        <input-field type="multi-select">
+            <name>b3ShowOn</name>
+            <label>Hier zeigen (nichts gewählt = alle Seiten)</label>
+            <label lang="de-DE">Hier zeigen (nichts gewählt = alle Seiten)</label>
             <options>
                 <option>
                     <id>all</id>
-                    <name>Auf allen Seiten</name>
-                    <name lang="de-DE">Auf allen Seiten</name>
+                    <name>Alle Seiten</name>
+                    <name lang="de-DE">Alle Seiten</name>
                 </option>
                 <option>
                     <id>home</id>
-                    <name>Nur auf der Startseite</name>
-                    <name lang="de-DE">Nur auf der Startseite</name>
+                    <name>Startseite</name>
+                    <name lang="de-DE">Startseite</name>
                 </option>
                 <option>
-                    <id>no_checkout</id>
-                    <name>Überall außer Warenkorb und Kasse</name>
-                    <name lang="de-DE">Überall außer Warenkorb und Kasse</name>
+                    <id>product</id>
+                    <name>Artikel-Seiten</name>
+                    <name lang="de-DE">Artikel-Seiten</name>
+                </option>
+                <option>
+                    <id>category</id>
+                    <name>Kategorie- und Inhalts-Seiten</name>
+                    <name lang="de-DE">Kategorie- und Inhalts-Seiten</name>
+                </option>
+                <option>
+                    <id>account</id>
+                    <name>Kundenkonto und Anmeldung</name>
+                    <name lang="de-DE">Kundenkonto und Anmeldung</name>
+                </option>
+                <option>
+                    <id>checkout</id>
+                    <name>Warenkorb und Kasse</name>
+                    <name lang="de-DE">Warenkorb und Kasse</name>
                 </option>
             </options>
-            <defaultValue>all</defaultValue>
+        </input-field>
+        <input-field type="textarea">
+            <name>b3ShowPaths</name>
+            <label>Zusätzlich auf bestimmten Seiten</label>
+            <label lang="de-DE">Zusätzlich auf bestimmten Seiten</label>
+            <helpText>Eine Adresse pro Zeile, zum Beispiel /kontakt. Ein Stern am Ende wie /sale/* gilt für alles darunter. Dann „Alle Seiten“ oben nicht wählen.</helpText>
+            <helpText lang="de-DE">Eine Adresse pro Zeile, zum Beispiel /kontakt. Ein Stern am Ende wie /sale/* gilt für alles darunter. Dann „Alle Seiten“ oben nicht wählen.</helpText>
+        </input-field>
+        <input-field type="multi-select">
+            <name>b3HideOn</name>
+            <label>Hier nie zeigen</label>
+            <label lang="de-DE">Hier nie zeigen</label>
+            <options>
+                <option>
+                    <id>home</id>
+                    <name>Startseite</name>
+                    <name lang="de-DE">Startseite</name>
+                </option>
+                <option>
+                    <id>product</id>
+                    <name>Artikel-Seiten</name>
+                    <name lang="de-DE">Artikel-Seiten</name>
+                </option>
+                <option>
+                    <id>category</id>
+                    <name>Kategorie- und Inhalts-Seiten</name>
+                    <name lang="de-DE">Kategorie- und Inhalts-Seiten</name>
+                </option>
+                <option>
+                    <id>account</id>
+                    <name>Kundenkonto und Anmeldung</name>
+                    <name lang="de-DE">Kundenkonto und Anmeldung</name>
+                </option>
+                <option>
+                    <id>checkout</id>
+                    <name>Warenkorb und Kasse</name>
+                    <name lang="de-DE">Warenkorb und Kasse</name>
+                </option>
+            </options>
+        </input-field>
+        <input-field type="textarea">
+            <name>b3HidePaths</name>
+            <label>Bestimmte Seiten ausschließen</label>
+            <label lang="de-DE">Bestimmte Seiten ausschließen</label>
+            <helpText>Eine Adresse pro Zeile. Ausschließen gewinnt immer.</helpText>
+            <helpText lang="de-DE">Eine Adresse pro Zeile. Ausschließen gewinnt immer.</helpText>
         </input-field>
         <input-field type="single-select">
             <name>b3Layout</name>
@@ -835,28 +1015,88 @@
             </options>
             <defaultValue>above_footer</defaultValue>
         </input-field>
-        <input-field type="single-select">
-            <name>b4Visibility</name>
-            <label>Auf welchen Seiten?</label>
-            <label lang="de-DE">Auf welchen Seiten?</label>
+        <input-field type="multi-select">
+            <name>b4ShowOn</name>
+            <label>Hier zeigen (nichts gewählt = alle Seiten)</label>
+            <label lang="de-DE">Hier zeigen (nichts gewählt = alle Seiten)</label>
             <options>
                 <option>
                     <id>all</id>
-                    <name>Auf allen Seiten</name>
-                    <name lang="de-DE">Auf allen Seiten</name>
+                    <name>Alle Seiten</name>
+                    <name lang="de-DE">Alle Seiten</name>
                 </option>
                 <option>
                     <id>home</id>
-                    <name>Nur auf der Startseite</name>
-                    <name lang="de-DE">Nur auf der Startseite</name>
+                    <name>Startseite</name>
+                    <name lang="de-DE">Startseite</name>
                 </option>
                 <option>
-                    <id>no_checkout</id>
-                    <name>Überall außer Warenkorb und Kasse</name>
-                    <name lang="de-DE">Überall außer Warenkorb und Kasse</name>
+                    <id>product</id>
+                    <name>Artikel-Seiten</name>
+                    <name lang="de-DE">Artikel-Seiten</name>
+                </option>
+                <option>
+                    <id>category</id>
+                    <name>Kategorie- und Inhalts-Seiten</name>
+                    <name lang="de-DE">Kategorie- und Inhalts-Seiten</name>
+                </option>
+                <option>
+                    <id>account</id>
+                    <name>Kundenkonto und Anmeldung</name>
+                    <name lang="de-DE">Kundenkonto und Anmeldung</name>
+                </option>
+                <option>
+                    <id>checkout</id>
+                    <name>Warenkorb und Kasse</name>
+                    <name lang="de-DE">Warenkorb und Kasse</name>
                 </option>
             </options>
-            <defaultValue>all</defaultValue>
+        </input-field>
+        <input-field type="textarea">
+            <name>b4ShowPaths</name>
+            <label>Zusätzlich auf bestimmten Seiten</label>
+            <label lang="de-DE">Zusätzlich auf bestimmten Seiten</label>
+            <helpText>Eine Adresse pro Zeile, zum Beispiel /kontakt. Ein Stern am Ende wie /sale/* gilt für alles darunter. Dann „Alle Seiten“ oben nicht wählen.</helpText>
+            <helpText lang="de-DE">Eine Adresse pro Zeile, zum Beispiel /kontakt. Ein Stern am Ende wie /sale/* gilt für alles darunter. Dann „Alle Seiten“ oben nicht wählen.</helpText>
+        </input-field>
+        <input-field type="multi-select">
+            <name>b4HideOn</name>
+            <label>Hier nie zeigen</label>
+            <label lang="de-DE">Hier nie zeigen</label>
+            <options>
+                <option>
+                    <id>home</id>
+                    <name>Startseite</name>
+                    <name lang="de-DE">Startseite</name>
+                </option>
+                <option>
+                    <id>product</id>
+                    <name>Artikel-Seiten</name>
+                    <name lang="de-DE">Artikel-Seiten</name>
+                </option>
+                <option>
+                    <id>category</id>
+                    <name>Kategorie- und Inhalts-Seiten</name>
+                    <name lang="de-DE">Kategorie- und Inhalts-Seiten</name>
+                </option>
+                <option>
+                    <id>account</id>
+                    <name>Kundenkonto und Anmeldung</name>
+                    <name lang="de-DE">Kundenkonto und Anmeldung</name>
+                </option>
+                <option>
+                    <id>checkout</id>
+                    <name>Warenkorb und Kasse</name>
+                    <name lang="de-DE">Warenkorb und Kasse</name>
+                </option>
+            </options>
+        </input-field>
+        <input-field type="textarea">
+            <name>b4HidePaths</name>
+            <label>Bestimmte Seiten ausschließen</label>
+            <label lang="de-DE">Bestimmte Seiten ausschließen</label>
+            <helpText>Eine Adresse pro Zeile. Ausschließen gewinnt immer.</helpText>
+            <helpText lang="de-DE">Eine Adresse pro Zeile. Ausschließen gewinnt immer.</helpText>
         </input-field>
         <input-field type="single-select">
             <name>b4Layout</name>
@@ -1085,28 +1325,88 @@
             </options>
             <defaultValue>above_footer</defaultValue>
         </input-field>
-        <input-field type="single-select">
-            <name>b5Visibility</name>
-            <label>Auf welchen Seiten?</label>
-            <label lang="de-DE">Auf welchen Seiten?</label>
+        <input-field type="multi-select">
+            <name>b5ShowOn</name>
+            <label>Hier zeigen (nichts gewählt = alle Seiten)</label>
+            <label lang="de-DE">Hier zeigen (nichts gewählt = alle Seiten)</label>
             <options>
                 <option>
                     <id>all</id>
-                    <name>Auf allen Seiten</name>
-                    <name lang="de-DE">Auf allen Seiten</name>
+                    <name>Alle Seiten</name>
+                    <name lang="de-DE">Alle Seiten</name>
                 </option>
                 <option>
                     <id>home</id>
-                    <name>Nur auf der Startseite</name>
-                    <name lang="de-DE">Nur auf der Startseite</name>
+                    <name>Startseite</name>
+                    <name lang="de-DE">Startseite</name>
                 </option>
                 <option>
-                    <id>no_checkout</id>
-                    <name>Überall außer Warenkorb und Kasse</name>
-                    <name lang="de-DE">Überall außer Warenkorb und Kasse</name>
+                    <id>product</id>
+                    <name>Artikel-Seiten</name>
+                    <name lang="de-DE">Artikel-Seiten</name>
+                </option>
+                <option>
+                    <id>category</id>
+                    <name>Kategorie- und Inhalts-Seiten</name>
+                    <name lang="de-DE">Kategorie- und Inhalts-Seiten</name>
+                </option>
+                <option>
+                    <id>account</id>
+                    <name>Kundenkonto und Anmeldung</name>
+                    <name lang="de-DE">Kundenkonto und Anmeldung</name>
+                </option>
+                <option>
+                    <id>checkout</id>
+                    <name>Warenkorb und Kasse</name>
+                    <name lang="de-DE">Warenkorb und Kasse</name>
                 </option>
             </options>
-            <defaultValue>all</defaultValue>
+        </input-field>
+        <input-field type="textarea">
+            <name>b5ShowPaths</name>
+            <label>Zusätzlich auf bestimmten Seiten</label>
+            <label lang="de-DE">Zusätzlich auf bestimmten Seiten</label>
+            <helpText>Eine Adresse pro Zeile, zum Beispiel /kontakt. Ein Stern am Ende wie /sale/* gilt für alles darunter. Dann „Alle Seiten“ oben nicht wählen.</helpText>
+            <helpText lang="de-DE">Eine Adresse pro Zeile, zum Beispiel /kontakt. Ein Stern am Ende wie /sale/* gilt für alles darunter. Dann „Alle Seiten“ oben nicht wählen.</helpText>
+        </input-field>
+        <input-field type="multi-select">
+            <name>b5HideOn</name>
+            <label>Hier nie zeigen</label>
+            <label lang="de-DE">Hier nie zeigen</label>
+            <options>
+                <option>
+                    <id>home</id>
+                    <name>Startseite</name>
+                    <name lang="de-DE">Startseite</name>
+                </option>
+                <option>
+                    <id>product</id>
+                    <name>Artikel-Seiten</name>
+                    <name lang="de-DE">Artikel-Seiten</name>
+                </option>
+                <option>
+                    <id>category</id>
+                    <name>Kategorie- und Inhalts-Seiten</name>
+                    <name lang="de-DE">Kategorie- und Inhalts-Seiten</name>
+                </option>
+                <option>
+                    <id>account</id>
+                    <name>Kundenkonto und Anmeldung</name>
+                    <name lang="de-DE">Kundenkonto und Anmeldung</name>
+                </option>
+                <option>
+                    <id>checkout</id>
+                    <name>Warenkorb und Kasse</name>
+                    <name lang="de-DE">Warenkorb und Kasse</name>
+                </option>
+            </options>
+        </input-field>
+        <input-field type="textarea">
+            <name>b5HidePaths</name>
+            <label>Bestimmte Seiten ausschließen</label>
+            <label lang="de-DE">Bestimmte Seiten ausschließen</label>
+            <helpText>Eine Adresse pro Zeile. Ausschließen gewinnt immer.</helpText>
+            <helpText lang="de-DE">Eine Adresse pro Zeile. Ausschließen gewinnt immer.</helpText>
         </input-field>
         <input-field type="single-select">
             <name>b5Layout</name>

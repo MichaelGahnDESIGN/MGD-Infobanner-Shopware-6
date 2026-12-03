@@ -28,6 +28,18 @@ $select = static function (string $name, string $text, array $options, string $d
 
     return $o . "            </options>\n            <defaultValue>$default</defaultValue>\n        </input-field>\n";
 };
+$multi = static function (string $name, string $text, array $options) use ($x, $label): string {
+    $o = "        <input-field type=\"multi-select\">\n            <name>$name</name>\n" . $label($text) . "            <options>\n";
+    foreach ($options as $id => $t) {
+        $o .= "                <option>\n                    <id>$id</id>\n                    <name>{$x($t)}</name>\n                    <name lang=\"de-DE\">{$x($t)}</name>\n                </option>\n";
+    }
+
+    return $o . "            </options>\n        </input-field>\n";
+};
+// Shopware: Inhaltsseiten sind Kategorien
+$pages = AdminForm::LABELS['pages'];
+unset($pages['content']);
+$pages['category'] = 'Kategorie- und Inhalts-Seiten';
 $presets = ['own' => 'Eigene Farben (Felder unten)'];
 foreach (Config::presets() as $k => $p) {
     $presets[$k] = $p['label'];
@@ -47,7 +59,10 @@ for ($n = 1; $n <= 5; $n++) {
     $out .= $field('datetime', "{$b}Start", 'Zeigen ab (leer = sofort)');
     $out .= $field('datetime', "{$b}End", 'Zeigen bis (leer = dauerhaft)');
     $out .= $select("{$b}Position", 'Wo soll das Banner erscheinen?', AdminForm::LABELS['position'], 'above_footer');
-    $out .= $select("{$b}Visibility", 'Auf welchen Seiten?', AdminForm::LABELS['visibility'], 'all');
+    $out .= $multi("{$b}ShowOn", 'Hier zeigen (nichts gewählt = alle Seiten)', ['all' => 'Alle Seiten'] + $pages);
+    $out .= $field('textarea', "{$b}ShowPaths", 'Zusätzlich auf bestimmten Seiten', null, 'Eine Adresse pro Zeile, zum Beispiel /kontakt. Ein Stern am Ende wie /sale/* gilt für alles darunter. Dann „Alle Seiten“ oben nicht wählen.');
+    $out .= $multi("{$b}HideOn", 'Hier nie zeigen', $pages);
+    $out .= $field('textarea', "{$b}HidePaths", 'Bestimmte Seiten ausschließen', null, 'Eine Adresse pro Zeile. Ausschließen gewinnt immer.');
     $out .= $select("{$b}Layout", 'Anordnung', AdminForm::LABELS['layout'], 'center');
     $out .= $select("{$b}Preset", 'Farbvorlage', $presets, 'own');
     $out .= $select("{$b}Gradient", 'Verlauf', AdminForm::LABELS['gradient'], 'middle');

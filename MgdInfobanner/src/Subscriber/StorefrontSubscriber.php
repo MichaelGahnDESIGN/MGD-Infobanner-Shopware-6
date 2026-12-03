@@ -6,6 +6,7 @@ namespace Mgd\Infobanner\Subscriber;
 
 use Mgd\Infobanner\Core\Placement;
 use Mgd\Infobanner\Service\BannerConfig;
+use Mgd\Infobanner\Service\ShopPage;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
 use Shopware\Storefront\Event\StorefrontRenderEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
@@ -26,12 +27,15 @@ final class StorefrontSubscriber implements EventSubscriberInterface
 
     public function onRender(StorefrontRenderEvent $event): void
     {
-        $route = (string) $event->getRequest()->attributes->get('_route');
+        $request = $event->getRequest();
+        $route = (string) $request->attributes->get('_route');
         $config = $this->config->get('MgdInfobanner.config', $event->getSalesChannelContext()->getSalesChannelId());
         $event->setParameter('mgdInfobanner', Placement::collect(
             BannerConfig::globals(is_array($config) ? $config : []),
-            $route === 'frontend.home.page',
-            str_starts_with($route, 'frontend.checkout.'),
+            ShopPage::of($route, (string) ($request->attributes->get('sw-original-request-uri') ?? $request->getRequestUri()), [
+                (string) $request->attributes->get('sw-sales-channel-base-url'),
+                $request->getBaseUrl(),
+            ]),
             time(),
             new \DateTimeZone(BannerConfig::ZONE)
         ));

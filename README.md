@@ -33,6 +33,13 @@ Du kannst einstellen:
 
 Hier gibt es 5 Banner.
 
+## Auf welchen Seiten erscheint das Banner?
+
+1. Bei **Hier zeigen** wählst du aus der Liste. Mehrfach-Auswahl ist möglich. Nichts gewählt heißt: alle Seiten.
+2. Nur auf bestimmten Seiten? Lass die Liste leer und schreibe die Adressen in **Zusätzlich auf bestimmten Seiten**, zum Beispiel `/kontakt`.
+3. Alles unter einem Ordner: Stern ans Ende, zum Beispiel `/sale/*`.
+4. Mit **Hier nie zeigen** und **Bestimmte Seiten ausschließen** nimmst du Seiten aus. Ausschließen gewinnt immer.
+
 ## Weg 2: Banner an einer bestimmten Stelle (Erlebniswelten)
 
 1. Öffne **Inhalte → Erlebniswelten** und dein Layout.
