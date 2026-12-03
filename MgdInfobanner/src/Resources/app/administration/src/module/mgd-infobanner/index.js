@@ -13,6 +13,9 @@ Object.keys(DEFAULTS).forEach((key) => {
     defaultConfig[key] = { source: 'static', value: DEFAULTS[key] };
 });
 
+// nur echte Farben in die Vorschau
+const farbe = (c, fallback) => (/^(#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\([\d\s.,%]+\))$/i.test(String(c).trim()) ? String(c).trim() : fallback);
+
 const withIds = (list) => list.map((o) => ({ id: o.value, ...o }));
 
 const value = (element, key) => element?.config?.[key]?.value ?? DEFAULTS[key];
@@ -27,9 +30,10 @@ Shopware.Component.register('sw-cms-el-mgd-infobanner', {
     computed: {
         colors() {
             const preset = PRESETS[this.get('preset')];
+            const own = (key) => farbe(this.get(key), DEFAULTS[key]);
             return preset || {
-                gradient: this.get('gradient'), color1: this.get('color1'), color2: this.get('color2'),
-                textColor: this.get('textColor'), buttonBg: this.get('buttonBg'), buttonColor: this.get('buttonColor'),
+                gradient: this.get('gradient'), color1: own('color1'), color2: own('color2'),
+                textColor: own('textColor'), buttonBg: own('buttonBg'), buttonColor: own('buttonColor'),
             };
         },
         boxStyle() {
