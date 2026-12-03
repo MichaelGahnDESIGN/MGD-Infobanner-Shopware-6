@@ -3,6 +3,8 @@
 ## [1.2.0] - 2026-12-03
 
 - Neu: Viel genauere Seiten-Auswahl: mehrere Seitenarten gleichzeitig (Startseite, Artikel, Kategorien, Kundenkonto, Warenkorb und Kasse), bestimmte Seiten zeigen oder ausschließen. Die alte Einstellung wird übernommen.
+- Behoben: Das Banner „Ganz oben“ war bei Divi-artigen Menüs auf Handy und Tablet dahinter versteckt.
+- Behoben: Ein Zeitraum mit unsinniger Zeitzone wird jetzt abgewiesen.
 
 ## [1.1.0] - 2026-12-03
 
