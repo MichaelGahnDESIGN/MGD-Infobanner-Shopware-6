@@ -1,0 +1,61 @@
+<?php
+// erzeugt Shopware config.xml aus den Listen im Kern
+$root = __DIR__ . '/../MgdInfobanner/src';
+require $root . '/Core/Config.php';
+require $root . '/Core/AdminForm.php';
+
+use Mgd\Infobanner\Core\AdminForm;
+use Mgd\Infobanner\Core\Config;
+
+$x = static fn (string $v): string => htmlspecialchars($v, ENT_XML1 | ENT_QUOTES, 'UTF-8');
+$label = static fn (string $t) => "            <label>{$x($t)}</label>\n            <label lang=\"de-DE\">{$x($t)}</label>\n";
+$field = static function (string $type, string $name, string $text, ?string $default = null, string $help = '') use ($x, $label): string {
+    $o = "        <input-field type=\"$type\">\n            <name>$name</name>\n" . $label($text);
+    if ($help !== '') {
+        $o .= "            <helpText>{$x($help)}</helpText>\n            <helpText lang=\"de-DE\">{$x($help)}</helpText>\n";
+    }
+    if ($default !== null) {
+        $o .= "            <defaultValue>{$x($default)}</defaultValue>\n";
+    }
+
+    return $o . "        </input-field>\n";
+};
+$select = static function (string $name, string $text, array $options, string $default) use ($x, $label): string {
+    $o = "        <input-field type=\"single-select\">\n            <name>$name</name>\n" . $label($text) . "            <options>\n";
+    foreach ($options as $id => $t) {
+        $o .= "                <option>\n                    <id>$id</id>\n                    <name>{$x($t)}</name>\n                    <name lang=\"de-DE\">{$x($t)}</name>\n                </option>\n";
+    }
+
+    return $o . "            </options>\n            <defaultValue>$default</defaultValue>\n        </input-field>\n";
+};
+$presets = ['own' => 'Eigene Farben (Felder unten)'];
+foreach (Config::presets() as $k => $p) {
+    $presets[$k] = $p['label'];
+}
+$d = Config::defaults();
+$out = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xsi:noNamespaceSchemaLocation=\"https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd\">\n";
+for ($n = 1; $n <= 3; $n++) {
+    $ex = $n === 1 ? AdminForm::blank(true) : $d;
+    $b = "b$n";
+    $out .= "    <card>\n        <title>Banner $n</title>\n        <title lang=\"de-DE\">Banner $n</title>\n";
+    $out .= $field('bool', "{$b}Active", 'Banner anzeigen', 'false');
+    $out .= $field('text', "{$b}Prefix", 'Fetter Anfang', $ex['prefix']);
+    $out .= $field('textarea', "{$b}Text", 'Text', $ex['text']);
+    $out .= $field('text', "{$b}ButtonLabel", 'Knopf-Beschriftung (leer = kein Knopf)', $ex['button_label']);
+    $out .= $field('text', "{$b}ButtonUrl", 'Knopf-Link', $ex['button_url'], 'Erlaubt: https://…, ein Pfad wie /kontakt, mailto: oder tel:. Alles andere zeigt keinen Knopf.');
+    $out .= $field('bool', "{$b}ButtonNewTab", 'Link in neuem Tab öffnen', 'false');
+    $out .= $select("{$b}Position", 'Wo soll das Banner erscheinen?', AdminForm::LABELS['position'], 'above_footer');
+    $out .= $select("{$b}Visibility", 'Auf welchen Seiten?', AdminForm::LABELS['visibility'], 'all');
+    $out .= $select("{$b}Layout", 'Anordnung', AdminForm::LABELS['layout'], 'center');
+    $out .= $select("{$b}Preset", 'Farbvorlage', $presets, 'own');
+    $out .= $select("{$b}Gradient", 'Verlauf', AdminForm::LABELS['gradient'], 'middle');
+    $out .= $field('colorpicker', "{$b}Color1", 'Hintergrundfarbe 1', $d['color1']);
+    $out .= $field('colorpicker', "{$b}Color2", 'Hintergrundfarbe 2 (für den Verlauf)', $d['color2']);
+    $out .= $field('colorpicker', "{$b}TextColor", 'Schriftfarbe', $d['text_color'], 'Achte auf guten Kontrast: dunkle Schrift auf hellem Grund oder umgekehrt.');
+    $out .= $field('colorpicker', "{$b}ButtonBg", 'Knopf-Farbe', $d['button_bg']);
+    $out .= $field('colorpicker', "{$b}ButtonColor", 'Knopf-Schrift', $d['button_color']);
+    $out .= $field('bool', "{$b}Closable", 'Besucher dürfen das Banner schließen', 'false');
+    $out .= "    </card>\n";
+}
+file_put_contents($root . '/Resources/config/config.xml', $out . "</config>\n");
+echo "config.xml ok\n";

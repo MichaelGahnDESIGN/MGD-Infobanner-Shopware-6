@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "platform": "shopware",
+  "channel": "github",
+  "externalCatalog": true,
+  "runtime": "MgdInfobanner",
+  "packageRoot": "MgdInfobanner",
+  "icon": "MgdInfobanner/assets/mgd-plugin-icon.svg",
+  "readme": "README.md",
+  "changelog": "CHANGELOG.md",
+  "documentation": "docs/HANDBUCH.md"
+}

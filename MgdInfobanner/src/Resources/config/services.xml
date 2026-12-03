@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Dienste MGD Infobanner - Kit Dienste kommen per import -->
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services https://symfony.com/schema/dic/services/services-1.0.xsd">
+    <imports>
+        <import resource="../../Kit/Platform/Shopware/Resources/config/services.xml"/>
+    </imports>
+    <services>
+        <!-- globale Banner -->
+        <service id="Mgd\Infobanner\Subscriber\StorefrontSubscriber">
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <!-- Erlebniswelten Element -->
+        <service id="Mgd\Infobanner\DataResolver\BannerCmsElementResolver">
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
+    </services>
+</container>

@@ -1,0 +1,6 @@
+/* Vorschau im Layout Designer */
+.mgdib-cms{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;width:100%;padding:14px 20px;background:#ff8a10;color:#1a1a2b;text-align:center;overflow-wrap:anywhere;}
+.mgdib-cms__btn{display:inline-block;padding:8px 22px;border-radius:999px;background:#1a1a2b;color:#fff;font-weight:700;}
+.mgdib-cms--mini{justify-content:center;padding:10px;font-size:12px;}
+.mgdib-cms-color{display:flex;align-items:center;gap:10px;margin:0 0 12px;}
+.mgdib-cms-color input{width:56px;height:36px;padding:2px;}

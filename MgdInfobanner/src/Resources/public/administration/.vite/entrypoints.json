@@ -1,0 +1,23 @@
+{
+  "base": "/bundles/mgdinfobanner/administration/",
+  "entryPoints": {
+    "mgd-infobanner": {
+      "css": [],
+      "dynamic": [],
+      "js": [
+        "/bundles/mgdinfobanner/administration/js/mgd-infobanner.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

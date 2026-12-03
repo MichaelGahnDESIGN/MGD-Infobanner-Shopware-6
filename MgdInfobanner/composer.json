@@ -1,0 +1,35 @@
+{
+    "name": "mgd/mgd-infobanner-shopware",
+    "description": "Info-Banner mit Text und Button für Shopware 6: global je Verkaufskanal oder als Erlebniswelten-Element.",
+    "type": "shopware-platform-plugin",
+    "version": "1.0.0",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Michael Gahn DESIGN"
+        }
+    ],
+    "require": {
+        "shopware/core": "~6.7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mgd\\Infobanner\\": "src/"
+        }
+    },
+    "extra": {
+        "shopware-plugin-class": "Mgd\\Infobanner\\MgdInfobanner",
+        "label": {
+            "de-DE": "MGD Infobanner",
+            "en-GB": "MGD Infobanner"
+        },
+        "description": {
+            "de-DE": "Info-Banner mit Text und Button: global in den Plugin-Einstellungen oder als Erlebniswelten-Element. Meldet sich höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID). Abschaltbar in den Einstellungen.",
+            "en-GB": "Info banner with text and button: global in the plugin configuration or as shopping experience element. Reports at most once a day to theme.michael-gahn.de (plugin, version, shop system, domain, random ID). Can be switched off in the settings."
+        },
+        "manufacturerLink": {
+            "de-DE": "https://michael-gahn.de",
+            "en-GB": "https://michael-gahn.de"
+        }
+    }
+}

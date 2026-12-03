@@ -1,0 +1,20 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{# Infobanner - HTML kommt fertig maskiert aus Core\Renderer #}
+{# ganz oben, aber nach dem Sprunglink #}
+{% block base_body_skip_to_content %}
+    {{ parent() }}
+    {{ mgdInfobanner.top|default('')|raw }}
+{% endblock %}
+
+{# um base_main herum, weil die Kasse eigene Header/Footer hat #}
+{% block base_main %}
+    {{ mgdInfobanner.below_header|default('')|raw }}
+    {{ parent() }}
+    {{ mgdInfobanner.above_footer|default('')|raw }}
+{% endblock %}
+
+{% block base_scroll_up %}
+    {{ parent() }}
+    {{ mgdInfobanner.bottom_fixed|default('')|raw }}
+{% endblock %}

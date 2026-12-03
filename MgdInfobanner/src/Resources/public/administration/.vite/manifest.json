@@ -1,0 +1,8 @@
+{
+  "main.js": {
+    "file": "js/mgd-infobanner.js",
+    "name": "mgd-infobanner",
+    "src": "main.js",
+    "isEntry": true
+  }
+}

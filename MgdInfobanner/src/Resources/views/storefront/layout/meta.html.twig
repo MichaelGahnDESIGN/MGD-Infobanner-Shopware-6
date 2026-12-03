@@ -1,0 +1,8 @@
+{% sw_extends '@Storefront/storefront/layout/meta.html.twig' %}
+
+{# Infobanner CSS + JS im Kopf - base_head überschreiben zu viele Seiten #}
+{% block layout_head_stylesheet %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('bundles/mgdinfobanner/css/infobanner.css', 'asset') }}">
+    <script src="{{ asset('bundles/mgdinfobanner/js/infobanner.js', 'asset') }}" defer></script>
+{% endblock %}
