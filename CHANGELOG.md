@@ -1,5 +1,9 @@
 # Änderungen
 
+## [1.3.1] - 2026-12-12
+
+- Gemeinsamer MGD-Baukasten 1.23.0: kleine Verbesserungen bei der Konto-Verbindung und bei Link-Farben im Admin. Dein Shop (das, was Kunden sehen) ändert sich nicht.
+
 ## [1.3.0] - 2026-12-03
 
 - Neuer Baukasten 1.22: Lizenzkarte mit Free-Schlüssel, einheitlicher Seitenkopf, Farben Schwarz/Weiß/Rot.

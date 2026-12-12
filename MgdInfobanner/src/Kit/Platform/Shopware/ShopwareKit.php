@@ -21,6 +21,8 @@ final class ShopwareKit
     public const CONFIG_NAMES = ['installState', 'installReport', 'mgdKitUpdates', 'mgdKitRecommendations', 'mgdKitLicense', 'mgdKitAccount'];
 
     private ?ApiHandler $handler = null;
+    // eigener Reiter "Lizenzen" (Theme), kommt per <call> aus services.xml. Konstruktor bleibt wie er ist
+    private bool $ownPro = false;
 
     /**
      * @param string $rootDir Ordner in der ZIP / in custom/plugins, '' = technischer Name
@@ -44,6 +46,12 @@ final class ShopwareKit
             throw new \InvalidArgumentException('Produkt oder technischer Name ungültig.');
         }
         $this->rootDir = $rootDir !== '' ? $rootDir : $technicalName;
+    }
+
+    public function setOwnPro(bool $on): void
+    {
+        $this->ownPro = $on;
+        $this->handler = null;
     }
 
     public function handler(): ApiHandler
@@ -175,7 +183,9 @@ final class ShopwareKit
         $files = new AccountFiles('', $this->verifyDir());
         $isVerify = static fn (string $n): bool => str_starts_with($n, Account::VERIFY_PREFIX);
 
-        return new Account(Account::credentials($this->store('installState')->load(), $this->product),
+        $st = $this->store('installState')->load();
+
+        return new Account(Account::credentials($st, $this->product),
             static fn (string $n): mixed => $isVerify($n) ? $files->get($n) : Account::unpack($shop->get($key)),
             static function (string $n, mixed $v, int $ttl) use ($shop, $key, $files, $isVerify): void {
                 $isVerify($n) ? $files->set($n, $v, $ttl) : $shop->set($key, Account::pack($v, $ttl));
@@ -183,7 +193,7 @@ final class ShopwareKit
             static function (string $n) use ($shop, $key, $files, $isVerify): void {
                 $isVerify($n) ? $files->del($n) : $shop->set($key, null);
             },
-            $this->post, 'MGDKit/1.0 (shopware6)');
+            $this->post, 'MGDKit/1.0 (shopware6)', Account::reports($st));
     }
 
     /** Antwort für /mgd-kit/verify/{id}, null = 404. Nur lesen */
@@ -215,7 +225,7 @@ final class ShopwareKit
         $updates = new UpdateService($client, $this->store('mgdKitUpdates'), $this->product, $this->rootDir);
         $updater = new PluginUpdater($this->shop, $updates, $this->download ?? new CurlDownload('MGDKit/1.0 (shopware6)'), $this->technicalName, $this->rootDir);
 
-        return new ApiHandler($this->pluginName, $this->technicalName, $this->shop, $updates, $updater, $this->recommendations(), $client, $this->license(), $this->configKey('installReport'), $this->mediaCache(), $this->account(), $this->store('installState'));
+        return new ApiHandler($this->pluginName, $this->technicalName, $this->shop, $updates, $updater, $this->recommendations(), $client, $this->license(), $this->configKey('installReport'), $this->mediaCache(), $this->account(), $this->store('installState'), $this->ownPro);
     }
 
     // Katalog-Bilder im privaten var/-Ordner, raus nur als data:-URI über die Admin-API
