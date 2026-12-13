@@ -18,9 +18,17 @@ Du kannst einstellen:
 - Anordnung: mittig, links, Text links und Knopf rechts, oder untereinander
 - ob Besucher das Banner schließen dürfen
 
+## Neu in 1.3.4: Banner sichern
+
+1. Öffne **Einstellungen → Erweiterungen → MGD Infobanner**.
+2. In der Karte **Konfiguration** auf **Exportieren** klicken. Du bekommst eine Datei.
+3. Zum Zurückholen die Datei wählen. Du siehst zuerst, was sich ändern würde, und klickst dann auf **Auswahl übernehmen**.
+
+Gesichert werden die Werte unter „Alle Verkaufskanäle“. Banner aus den Erlebniswelten sind nicht dabei.
+
 ## Installieren
 
-1. Lade die Datei `MgdInfobanner-1.3.3.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-Shopware-6/releases
+1. Lade die Datei `MgdInfobanner-1.3.4.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-Shopware-6/releases
 2. Öffne im Shopware-Admin **Erweiterungen → Meine Erweiterungen → Erweiterung hochladen**.
 3. Wähle die ZIP-Datei aus, klicke auf **Installieren** und dann auf **Aktivieren**.
 4. Leere danach den Cache (**Einstellungen → System → Caches & Indizes**).

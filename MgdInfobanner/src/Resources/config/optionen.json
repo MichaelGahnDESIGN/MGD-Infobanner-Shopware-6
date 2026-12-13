@@ -1,0 +1,926 @@
+{
+    "schema": 1,
+    "product": "mgd-infobanner-shopware",
+    "options": [
+        {
+            "id": "b1_active",
+            "type": "bool",
+            "exportable": true,
+            "default": false
+        },
+        {
+            "id": "b1_prefix",
+            "type": "string",
+            "exportable": true,
+            "default": "Neues System:",
+            "maxLength": 80
+        },
+        {
+            "id": "b1_text",
+            "type": "string",
+            "exportable": true,
+            "default": "Da können noch Fehler passieren. Ist dir etwas aufgefallen, sag uns kurz Bescheid.",
+            "maxLength": 500
+        },
+        {
+            "id": "b1_button_label",
+            "type": "string",
+            "exportable": true,
+            "default": "Support",
+            "maxLength": 40
+        },
+        {
+            "id": "b1_button_url",
+            "type": "string",
+            "exportable": true,
+            "default": "/kontakt",
+            "maxLength": 500
+        },
+        {
+            "id": "b1_button_new_tab",
+            "type": "bool",
+            "exportable": true,
+            "default": false
+        },
+        {
+            "id": "b1_start",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 40
+        },
+        {
+            "id": "b1_end",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 40
+        },
+        {
+            "id": "b1_position",
+            "type": "enum",
+            "exportable": true,
+            "default": "above_footer",
+            "enum": [
+                "above_footer",
+                "below_header",
+                "top",
+                "bottom_fixed",
+                "none"
+            ]
+        },
+        {
+            "id": "b1_show_on",
+            "type": "set",
+            "exportable": true,
+            "default": [],
+            "enum": [
+                "all",
+                "home",
+                "product",
+                "category",
+                "account",
+                "checkout"
+            ]
+        },
+        {
+            "id": "b1_show_paths",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 6200
+        },
+        {
+            "id": "b1_hide_on",
+            "type": "set",
+            "exportable": true,
+            "default": [],
+            "enum": [
+                "home",
+                "product",
+                "category",
+                "account",
+                "checkout"
+            ]
+        },
+        {
+            "id": "b1_hide_paths",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 6200
+        },
+        {
+            "id": "b1_layout",
+            "type": "enum",
+            "exportable": true,
+            "default": "center",
+            "enum": [
+                "center",
+                "left",
+                "split",
+                "stack"
+            ]
+        },
+        {
+            "id": "b1_preset",
+            "type": "enum",
+            "exportable": true,
+            "default": "own",
+            "enum": [
+                "own",
+                "orange",
+                "anthrazit",
+                "blau",
+                "gruen",
+                "rot",
+                "hell"
+            ]
+        },
+        {
+            "id": "b1_gradient",
+            "type": "enum",
+            "exportable": true,
+            "default": "middle",
+            "enum": [
+                "middle",
+                "horizontal",
+                "diagonal",
+                "vertical",
+                "none"
+            ]
+        },
+        {
+            "id": "b1_color1",
+            "type": "color",
+            "exportable": true,
+            "default": "#ff9d24"
+        },
+        {
+            "id": "b1_color2",
+            "type": "color",
+            "exportable": true,
+            "default": "#ff7a00"
+        },
+        {
+            "id": "b1_text_color",
+            "type": "color",
+            "exportable": true,
+            "default": "#1a1a2b"
+        },
+        {
+            "id": "b1_button_bg",
+            "type": "color",
+            "exportable": true,
+            "default": "#1a1a2b"
+        },
+        {
+            "id": "b1_button_color",
+            "type": "color",
+            "exportable": true,
+            "default": "#ffffff"
+        },
+        {
+            "id": "b1_closable",
+            "type": "bool",
+            "exportable": true,
+            "default": false
+        },
+        {
+            "id": "b2_active",
+            "type": "bool",
+            "exportable": true,
+            "default": false
+        },
+        {
+            "id": "b2_prefix",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 80
+        },
+        {
+            "id": "b2_text",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 500
+        },
+        {
+            "id": "b2_button_label",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 40
+        },
+        {
+            "id": "b2_button_url",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 500
+        },
+        {
+            "id": "b2_button_new_tab",
+            "type": "bool",
+            "exportable": true,
+            "default": false
+        },
+        {
+            "id": "b2_start",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 40
+        },
+        {
+            "id": "b2_end",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 40
+        },
+        {
+            "id": "b2_position",
+            "type": "enum",
+            "exportable": true,
+            "default": "above_footer",
+            "enum": [
+                "above_footer",
+                "below_header",
+                "top",
+                "bottom_fixed",
+                "none"
+            ]
+        },
+        {
+            "id": "b2_show_on",
+            "type": "set",
+            "exportable": true,
+            "default": [],
+            "enum": [
+                "all",
+                "home",
+                "product",
+                "category",
+                "account",
+                "checkout"
+            ]
+        },
+        {
+            "id": "b2_show_paths",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 6200
+        },
+        {
+            "id": "b2_hide_on",
+            "type": "set",
+            "exportable": true,
+            "default": [],
+            "enum": [
+                "home",
+                "product",
+                "category",
+                "account",
+                "checkout"
+            ]
+        },
+        {
+            "id": "b2_hide_paths",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 6200
+        },
+        {
+            "id": "b2_layout",
+            "type": "enum",
+            "exportable": true,
+            "default": "center",
+            "enum": [
+                "center",
+                "left",
+                "split",
+                "stack"
+            ]
+        },
+        {
+            "id": "b2_preset",
+            "type": "enum",
+            "exportable": true,
+            "default": "own",
+            "enum": [
+                "own",
+                "orange",
+                "anthrazit",
+                "blau",
+                "gruen",
+                "rot",
+                "hell"
+            ]
+        },
+        {
+            "id": "b2_gradient",
+            "type": "enum",
+            "exportable": true,
+            "default": "middle",
+            "enum": [
+                "middle",
+                "horizontal",
+                "diagonal",
+                "vertical",
+                "none"
+            ]
+        },
+        {
+            "id": "b2_color1",
+            "type": "color",
+            "exportable": true,
+            "default": "#ff9d24"
+        },
+        {
+            "id": "b2_color2",
+            "type": "color",
+            "exportable": true,
+            "default": "#ff7a00"
+        },
+        {
+            "id": "b2_text_color",
+            "type": "color",
+            "exportable": true,
+            "default": "#1a1a2b"
+        },
+        {
+            "id": "b2_button_bg",
+            "type": "color",
+            "exportable": true,
+            "default": "#1a1a2b"
+        },
+        {
+            "id": "b2_button_color",
+            "type": "color",
+            "exportable": true,
+            "default": "#ffffff"
+        },
+        {
+            "id": "b2_closable",
+            "type": "bool",
+            "exportable": true,
+            "default": false
+        },
+        {
+            "id": "b3_active",
+            "type": "bool",
+            "exportable": true,
+            "default": false
+        },
+        {
+            "id": "b3_prefix",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 80
+        },
+        {
+            "id": "b3_text",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 500
+        },
+        {
+            "id": "b3_button_label",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 40
+        },
+        {
+            "id": "b3_button_url",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 500
+        },
+        {
+            "id": "b3_button_new_tab",
+            "type": "bool",
+            "exportable": true,
+            "default": false
+        },
+        {
+            "id": "b3_start",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 40
+        },
+        {
+            "id": "b3_end",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 40
+        },
+        {
+            "id": "b3_position",
+            "type": "enum",
+            "exportable": true,
+            "default": "above_footer",
+            "enum": [
+                "above_footer",
+                "below_header",
+                "top",
+                "bottom_fixed",
+                "none"
+            ]
+        },
+        {
+            "id": "b3_show_on",
+            "type": "set",
+            "exportable": true,
+            "default": [],
+            "enum": [
+                "all",
+                "home",
+                "product",
+                "category",
+                "account",
+                "checkout"
+            ]
+        },
+        {
+            "id": "b3_show_paths",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 6200
+        },
+        {
+            "id": "b3_hide_on",
+            "type": "set",
+            "exportable": true,
+            "default": [],
+            "enum": [
+                "home",
+                "product",
+                "category",
+                "account",
+                "checkout"
+            ]
+        },
+        {
+            "id": "b3_hide_paths",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 6200
+        },
+        {
+            "id": "b3_layout",
+            "type": "enum",
+            "exportable": true,
+            "default": "center",
+            "enum": [
+                "center",
+                "left",
+                "split",
+                "stack"
+            ]
+        },
+        {
+            "id": "b3_preset",
+            "type": "enum",
+            "exportable": true,
+            "default": "own",
+            "enum": [
+                "own",
+                "orange",
+                "anthrazit",
+                "blau",
+                "gruen",
+                "rot",
+                "hell"
+            ]
+        },
+        {
+            "id": "b3_gradient",
+            "type": "enum",
+            "exportable": true,
+            "default": "middle",
+            "enum": [
+                "middle",
+                "horizontal",
+                "diagonal",
+                "vertical",
+                "none"
+            ]
+        },
+        {
+            "id": "b3_color1",
+            "type": "color",
+            "exportable": true,
+            "default": "#ff9d24"
+        },
+        {
+            "id": "b3_color2",
+            "type": "color",
+            "exportable": true,
+            "default": "#ff7a00"
+        },
+        {
+            "id": "b3_text_color",
+            "type": "color",
+            "exportable": true,
+            "default": "#1a1a2b"
+        },
+        {
+            "id": "b3_button_bg",
+            "type": "color",
+            "exportable": true,
+            "default": "#1a1a2b"
+        },
+        {
+            "id": "b3_button_color",
+            "type": "color",
+            "exportable": true,
+            "default": "#ffffff"
+        },
+        {
+            "id": "b3_closable",
+            "type": "bool",
+            "exportable": true,
+            "default": false
+        },
+        {
+            "id": "b4_active",
+            "type": "bool",
+            "exportable": true,
+            "default": false
+        },
+        {
+            "id": "b4_prefix",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 80
+        },
+        {
+            "id": "b4_text",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 500
+        },
+        {
+            "id": "b4_button_label",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 40
+        },
+        {
+            "id": "b4_button_url",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 500
+        },
+        {
+            "id": "b4_button_new_tab",
+            "type": "bool",
+            "exportable": true,
+            "default": false
+        },
+        {
+            "id": "b4_start",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 40
+        },
+        {
+            "id": "b4_end",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 40
+        },
+        {
+            "id": "b4_position",
+            "type": "enum",
+            "exportable": true,
+            "default": "above_footer",
+            "enum": [
+                "above_footer",
+                "below_header",
+                "top",
+                "bottom_fixed",
+                "none"
+            ]
+        },
+        {
+            "id": "b4_show_on",
+            "type": "set",
+            "exportable": true,
+            "default": [],
+            "enum": [
+                "all",
+                "home",
+                "product",
+                "category",
+                "account",
+                "checkout"
+            ]
+        },
+        {
+            "id": "b4_show_paths",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 6200
+        },
+        {
+            "id": "b4_hide_on",
+            "type": "set",
+            "exportable": true,
+            "default": [],
+            "enum": [
+                "home",
+                "product",
+                "category",
+                "account",
+                "checkout"
+            ]
+        },
+        {
+            "id": "b4_hide_paths",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 6200
+        },
+        {
+            "id": "b4_layout",
+            "type": "enum",
+            "exportable": true,
+            "default": "center",
+            "enum": [
+                "center",
+                "left",
+                "split",
+                "stack"
+            ]
+        },
+        {
+            "id": "b4_preset",
+            "type": "enum",
+            "exportable": true,
+            "default": "own",
+            "enum": [
+                "own",
+                "orange",
+                "anthrazit",
+                "blau",
+                "gruen",
+                "rot",
+                "hell"
+            ]
+        },
+        {
+            "id": "b4_gradient",
+            "type": "enum",
+            "exportable": true,
+            "default": "middle",
+            "enum": [
+                "middle",
+                "horizontal",
+                "diagonal",
+                "vertical",
+                "none"
+            ]
+        },
+        {
+            "id": "b4_color1",
+            "type": "color",
+            "exportable": true,
+            "default": "#ff9d24"
+        },
+        {
+            "id": "b4_color2",
+            "type": "color",
+            "exportable": true,
+            "default": "#ff7a00"
+        },
+        {
+            "id": "b4_text_color",
+            "type": "color",
+            "exportable": true,
+            "default": "#1a1a2b"
+        },
+        {
+            "id": "b4_button_bg",
+            "type": "color",
+            "exportable": true,
+            "default": "#1a1a2b"
+        },
+        {
+            "id": "b4_button_color",
+            "type": "color",
+            "exportable": true,
+            "default": "#ffffff"
+        },
+        {
+            "id": "b4_closable",
+            "type": "bool",
+            "exportable": true,
+            "default": false
+        },
+        {
+            "id": "b5_active",
+            "type": "bool",
+            "exportable": true,
+            "default": false
+        },
+        {
+            "id": "b5_prefix",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 80
+        },
+        {
+            "id": "b5_text",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 500
+        },
+        {
+            "id": "b5_button_label",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 40
+        },
+        {
+            "id": "b5_button_url",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 500
+        },
+        {
+            "id": "b5_button_new_tab",
+            "type": "bool",
+            "exportable": true,
+            "default": false
+        },
+        {
+            "id": "b5_start",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 40
+        },
+        {
+            "id": "b5_end",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 40
+        },
+        {
+            "id": "b5_position",
+            "type": "enum",
+            "exportable": true,
+            "default": "above_footer",
+            "enum": [
+                "above_footer",
+                "below_header",
+                "top",
+                "bottom_fixed",
+                "none"
+            ]
+        },
+        {
+            "id": "b5_show_on",
+            "type": "set",
+            "exportable": true,
+            "default": [],
+            "enum": [
+                "all",
+                "home",
+                "product",
+                "category",
+                "account",
+                "checkout"
+            ]
+        },
+        {
+            "id": "b5_show_paths",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 6200
+        },
+        {
+            "id": "b5_hide_on",
+            "type": "set",
+            "exportable": true,
+            "default": [],
+            "enum": [
+                "home",
+                "product",
+                "category",
+                "account",
+                "checkout"
+            ]
+        },
+        {
+            "id": "b5_hide_paths",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 6200
+        },
+        {
+            "id": "b5_layout",
+            "type": "enum",
+            "exportable": true,
+            "default": "center",
+            "enum": [
+                "center",
+                "left",
+                "split",
+                "stack"
+            ]
+        },
+        {
+            "id": "b5_preset",
+            "type": "enum",
+            "exportable": true,
+            "default": "own",
+            "enum": [
+                "own",
+                "orange",
+                "anthrazit",
+                "blau",
+                "gruen",
+                "rot",
+                "hell"
+            ]
+        },
+        {
+            "id": "b5_gradient",
+            "type": "enum",
+            "exportable": true,
+            "default": "middle",
+            "enum": [
+                "middle",
+                "horizontal",
+                "diagonal",
+                "vertical",
+                "none"
+            ]
+        },
+        {
+            "id": "b5_color1",
+            "type": "color",
+            "exportable": true,
+            "default": "#ff9d24"
+        },
+        {
+            "id": "b5_color2",
+            "type": "color",
+            "exportable": true,
+            "default": "#ff7a00"
+        },
+        {
+            "id": "b5_text_color",
+            "type": "color",
+            "exportable": true,
+            "default": "#1a1a2b"
+        },
+        {
+            "id": "b5_button_bg",
+            "type": "color",
+            "exportable": true,
+            "default": "#1a1a2b"
+        },
+        {
+            "id": "b5_button_color",
+            "type": "color",
+            "exportable": true,
+            "default": "#ffffff"
+        },
+        {
+            "id": "b5_closable",
+            "type": "bool",
+            "exportable": true,
+            "default": false
+        }
+    ]
+}

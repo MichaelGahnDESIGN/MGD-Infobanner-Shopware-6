@@ -76,3 +76,30 @@ for ($n = 1; $n <= 5; $n++) {
 }
 file_put_contents($root . '/Resources/config/config.xml', $out . "</config>\n");
 echo "config.xml ok\n";
+
+// Katalog für Konfiguration Export/Import - gleich aus der config.xml abgeleitet, so passt beides immer zusammen
+$types = ['bool' => 'bool', 'text' => 'string', 'textarea' => 'string', 'datetime' => 'string', 'single-select' => 'enum', 'multi-select' => 'set', 'colorpicker' => 'color'];
+$max = ['Prefix' => 80, 'Text' => 500, 'ButtonLabel' => 40, 'ButtonUrl' => 500, 'Start' => 40, 'End' => 40, 'ShowPaths' => 6200, 'HidePaths' => 6200];
+$options = [];
+foreach (simplexml_load_string($out . '</config>')->card as $card) {
+    foreach ($card->{'input-field'} as $f) {
+        $name = (string) $f->name;
+        $type = $types[(string) $f['type']];
+        $default = (string) $f->defaultValue;
+        $o = ['id' => strtolower(preg_replace('/(?<!^)[A-Z]/', '_$0', $name)), 'type' => $type, 'exportable' => true,
+            'default' => $type === 'bool' ? $default === 'true' : ($type === 'set' ? [] : $default)];
+        if ($type === 'string') {
+            $o['maxLength'] = $max[preg_replace('/^b\d/', '', $name)];
+        }
+        if ($type === 'enum' || $type === 'set') {
+            $o['enum'] = [];
+            foreach ($f->options->option as $opt) {
+                $o['enum'][] = (string) $opt->id;
+            }
+        }
+        $options[] = $o;
+    }
+}
+file_put_contents($root . '/Resources/config/optionen.json', json_encode(['schema' => 1, 'product' => 'mgd-infobanner-shopware', 'options' => $options],
+    JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) . "\n");
+echo "optionen.json ok\n";

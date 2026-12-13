@@ -344,6 +344,35 @@ Shopware.Service('cmsService').registerCmsBlock({
         '            </dialog>',
         '          </div>',
         '        </sw-card>',
+        '        <sw-card v-if="config" :title="config.texts.title">',
+        '          <p class="mgd-kit-small">{{ config.texts.intro }} {{ config.texts.global }}</p>',
+        '          <h3>{{ config.texts.export }}</h3><p>{{ config.texts.exportHint }}</p>',
+        '          <sw-button :disabled="configBusy" @click="configExport">{{ config.texts.export }}</sw-button>',
+        '          <template v-if="config.canWrite">',
+        '            <h3>{{ config.texts.import }}</h3><p>{{ config.texts.importHint }}</p>',
+        '            <label :for="configFileId">{{ config.texts.file }}</label>',
+        '            <input :id="configFileId" type="file" accept=".json,application/json" :disabled="configBusy" @change="configPick">',
+        '            <template v-if="configPreview">',
+        '              <h3>{{ config.texts.preview }}</h3>',
+        '              <p v-if="configPreview.sameSchema === false" class="mgd-kit-note">{{ config.texts.otherSchema }}</p>',
+        '              <p v-if="configPreview.locked.length" class="mgd-kit-note">{{ config.texts.locked }}{{ configPreview.locked.join(", ") }}</p>',
+        '              <p v-if="!configPreview.changes.length">{{ config.texts.noChanges }}</p>',
+        '              <table v-else class="mgd-ui-table">',
+        '                <thead><tr><th scope="col">{{ config.texts.colOption }}</th><th scope="col">{{ config.texts.colOld }}</th><th scope="col">{{ config.texts.colNew }}</th><th scope="col">{{ config.texts.colTake }}</th></tr></thead>',
+        '                <tbody><tr v-for="c in configPreview.changes" :key="c.id"><th scope="row">{{ c.id }}</th><td>{{ configShow(c.old) }}</td><td>{{ configShow(c.new) }}</td>',
+        '                  <td><input type="checkbox" v-model="configFields" :value="c.id" :aria-label="config.texts.colTake + \': \' + c.id"></td></tr></tbody>',
+        '              </table>',
+        '              <sw-button v-if="configPreview.changes.length" variant="primary" :disabled="configBusy || !configFields.length" @click="configApply">{{ config.texts.apply }}</sw-button>',
+        '              <sw-button :disabled="configBusy" @click="configCancel">{{ config.texts.cancel }}</sw-button>',
+        '            </template>',
+        '            <h3>{{ config.texts.snapshots }}</h3><p>{{ config.texts.snapshotsHint }}</p>',
+        '            <p v-if="!config.snapshots.length">{{ config.texts.snapshotsNone }}</p>',
+        '            <ul v-else><li v-for="s in config.snapshots" :key="s.id">',
+        '              <sw-button size="small" :disabled="configBusy" @click="configRestore(s.id)">{{ config.texts.restore }}</sw-button> {{ s.at }} ({{ s.why }}, {{ s.count }})',
+        '            </li></ul>',
+        '          </template>',
+        '          <p v-if="configMessage" role="status" aria-live="polite">{{ configMessage }}</p>',
+        '        </sw-card>',
         '        <sw-card v-if="status.install" title="Installation melden">',
         '          <sw-switch-field :label="status.install.label" :value="status.install.enabled" :disabled="isSaving" @update:value="setInstall" @change="setInstall"></sw-switch-field>',
         '          <p class="mgd-kit-small">{{ status.install.hint }}</p>',
@@ -471,6 +500,7 @@ Shopware.Service('cmsService').registerCmsBlock({
                 message: '', messageKey: '', messageOk: false, fallback: null,
                 licenseToken: '', licenseMessage: '',
                 freeShown: '', freeMessage: '', proMessage: '',
+                config: null, configBusy: false, configFile: '', configPreview: null, configFields: [], configMessage: '',
                 account: null, accountTexts: {}, accountLinks: {}, accountUrl: '', accountMessage: ''
             };
         },
@@ -500,6 +530,9 @@ Shopware.Service('cmsService').registerCmsBlock({
             pillClass: function () {
                 var tone = { connected: 'ok', open: 'accent', off: 'warn', wait: '', none: '' }[this.accState];
                 return tone ? ['mgd-ui-pill', 'mgd-ui-pill--' + tone] : ['mgd-ui-pill'];
+            },
+            configFileId: function () {
+                return MODULE + '-config-file';
             },
             licenseId: function () {
                 return MODULE + '-license';
@@ -682,6 +715,7 @@ Shopware.Service('cmsService').registerCmsBlock({
                     vm.status = r && r.data ? r.data : {};
                     vm.loadError = false;
                     vm.loadAccount();
+                    vm.loadConfig();
 
                     return vm.http().get(API + '/recommendations', vm.opts()).then(function (r2) {
                         vm.setRecommendations(r2 && r2.data ? r2.data : {});
@@ -900,6 +934,116 @@ Shopware.Service('cmsService').registerCmsBlock({
                     ta.remove();
                     ok ? done() : fail(k);
                 }, function () { fail(null); });
+            },
+            // Konfiguration sichern, Karte nur wenn das Plugin einen Katalog hat
+            loadConfig: function () {
+                var vm = this;
+
+                return vm.http().get(API + '/config', vm.opts()).then(function (r) {
+                    var d = r && r.data ? r.data : {};
+                    vm.config = d.enabled === true && d.texts ? d : null;
+                }).catch(function () {
+                    vm.config = null;
+                });
+            },
+            configExport: function () {
+                var vm = this;
+                vm.configMessage = '';
+
+                return vm.http().get(API + '/config/export', vm.opts()).then(function (r) {
+                    var d = r && r.data ? r.data : {};
+                    var a = root.document.createElement('a');
+                    a.href = root.URL.createObjectURL(new root.Blob([d.file], { type: 'application/json' }));
+                    a.download = /^mgd-config-[a-z0-9-]+\.json$/.test(d.name) ? d.name : 'mgd-config.json';
+                    root.document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    root.URL.revokeObjectURL(a.href);
+                    vm.configMessage = d.note || '';
+                }).catch(function (e) {
+                    vm.configError(e);
+                });
+            },
+            configPick: function (event) {
+                var vm = this;
+                var f = event && event.target && event.target.files ? event.target.files[0] : null;
+                vm.configCancel();
+                if (!f) {
+                    return null;
+                }
+                // gleiche Grenze wie der Server
+                if (f.size > 262144) {
+                    vm.configMessage = 'Fehler: Die Datei ist zu groß.';
+                    return null;
+                }
+
+                return f.text().then(function (text) {
+                    return vm.configCheck(text);
+                });
+            },
+            configCheck: function (text) {
+                var vm = this;
+                vm.configBusy = true;
+
+                return vm.http().post(API + '/config/preview', { file: text }, vm.opts()).then(function (r) {
+                    var d = r && r.data ? r.data : {};
+                    vm.configMessage = d.message || '';
+                    if (d.ok !== true) {
+                        return;
+                    }
+                    vm.configFile = text;
+                    vm.configPreview = d;
+                    vm.configFields = d.changes.map(function (c) { return c.id; });
+                }).catch(function (e) {
+                    vm.configError(e);
+                }).then(function () {
+                    vm.configBusy = false;
+                });
+            },
+            configApply: function () {
+                return this.configPost('/config/apply', { file: this.configFile, revision: this.configPreview.revision, fields: this.configFields });
+            },
+            configRestore: function (id) {
+                return this.configPost('/config/rollback', { snapshot: id });
+            },
+            configPost: function (path, body) {
+                var vm = this;
+                if (vm.configBusy) {
+                    return null;
+                }
+                vm.configBusy = true;
+
+                return vm.http().post(API + path, body, vm.opts()).then(function (r) {
+                    var d = r && r.data ? r.data : {};
+                    vm.configCancel();
+                    vm.configMessage = d.message || '';
+                    if (Array.isArray(d.snapshots)) {
+                        vm.config = Object.assign({}, vm.config, { snapshots: d.snapshots });
+                    }
+                }).catch(function (e) {
+                    vm.configError(e);
+                }).then(function () {
+                    vm.configBusy = false;
+                });
+            },
+            configCancel: function () {
+                this.configFile = '';
+                this.configPreview = null;
+                this.configFields = [];
+                this.configMessage = '';
+            },
+            configError: function (e) {
+                var d = e && e.response && e.response.data ? e.response.data : {};
+                this.configMessage = d.message || 'Das hat nicht geklappt.';
+            },
+            configShow: function (v) {
+                var t = this.config.texts;
+                if (typeof v === 'boolean') {
+                    return v ? t.on : t.off;
+                }
+                var out = Array.isArray(v) ? v.join(', ') : String(v);
+
+                return out === '' ? t.empty : out.slice(0, 120);
             },
             saveLicense: function (action) {
                 var vm = this;
