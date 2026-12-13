@@ -20,7 +20,7 @@ Du kannst einstellen:
 
 ## Installieren
 
-1. Lade die Datei `MgdInfobanner-1.3.1.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-Shopware-6/releases
+1. Lade die Datei `MgdInfobanner-1.3.2.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-Shopware-6/releases
 2. Öffne im Shopware-Admin **Erweiterungen → Meine Erweiterungen → Erweiterung hochladen**.
 3. Wähle die ZIP-Datei aus, klicke auf **Installieren** und dann auf **Aktivieren**.
 4. Leere danach den Cache (**Einstellungen → System → Caches & Indizes**).
