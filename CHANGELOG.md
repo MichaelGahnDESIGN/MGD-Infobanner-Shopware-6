@@ -1,5 +1,9 @@
 # Änderungen
 
+## [1.3.5] - 2026-12-14
+
+- Fehler behoben: In Shopware 6.7 waren die Karten auf der MGD-Seite kaum lesbar.
+
 ## [1.3.4] - 2026-12-13
 
 - Neu: Einstellungen sichern. Auf der Plugin-Seite (Karte „Konfiguration“) speicherst du deine Banner in eine Datei und holst sie mit Vorschau wieder zurück. Vor jeder Übernahme wird der alte Stand gemerkt.
