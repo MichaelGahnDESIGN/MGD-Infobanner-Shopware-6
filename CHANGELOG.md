@@ -2,7 +2,7 @@
 
 ## [1.3.5] - 2026-12-14
 
-- Fehler behoben: In Shopware 6.7 waren die Karten auf der MGD-Seite kaum lesbar.
+- Fehler behoben: In Shopware 6.7 waren Teile der MGD-Seite im Hell- und Dunkelmodus kaum lesbar (Karten, Listen, Kopf der Plugin-Liste, Konto-Knopf).
 
 ## [1.3.4] - 2026-12-13
 
