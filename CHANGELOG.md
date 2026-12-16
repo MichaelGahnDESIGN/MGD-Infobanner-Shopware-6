@@ -1,5 +1,9 @@
 # Änderungen
 
+## [1.3.6] - 2026-12-16
+
+- Neu: Einmal am Tag wird geprüft, ob die Dateien des Plugins noch dem Original entsprechen. Weicht etwas ab, bekommst du einen Hinweis im Admin und eine E-Mail. Es wird nichts abgeschaltet. Baukasten 1.32.0.
+
 ## [1.3.5] - 2026-12-14
 
 - Fehler behoben: In Shopware 6.7 waren Teile der MGD-Seite im Hell- und Dunkelmodus kaum lesbar (Karten, Listen, Kopf der Plugin-Liste, Konto-Knopf).

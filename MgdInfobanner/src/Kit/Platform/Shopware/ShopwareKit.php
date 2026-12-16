@@ -114,11 +114,17 @@ final class ShopwareKit
     public function runDailyCheck(): void
     {
         try {
-            if ($this->integritySku === '' || !$this->licenseEnabled) {
+            $free = $this->integritySku === '' && !$this->licenseEnabled;
+            if (!$free && ($this->integritySku === '' || !$this->licenseEnabled)) {
                 return;
             }
             $version = (string) ($this->shop->plugin($this->technicalName)['version'] ?? '');
             if (preg_match(self::VERSION_RE, $version) !== 1) {
+                return;
+            }
+            if ($free) {
+                $this->runFreeCheck($version);
+
                 return;
             }
             $check = new \Mgd\Infobanner\Kit\License\DailyCheck($this->license(), $this->store('mgdKitIntegrity'),
@@ -126,6 +132,47 @@ final class ShopwareKit
             $check->run($this->integritySku, $version, $this->integrityDir);
         } catch (\Throwable) {
         }
+    }
+
+    // Themes + Gratis-Plugins (Kit 1.32): Glocke im Admin + Mail an die Shop-Adresse, einmal je Befund
+    private function runFreeCheck(string $version): void
+    {
+        if (!\Mgd\Infobanner\Kit\License\FreeIntegrity::applies($this->product)) {
+            return;
+        }
+        $dir = $this->pluginDir();
+        if ($dir === '') {
+            return;
+        }
+        $r = \Mgd\Infobanner\Kit\License\FreeIntegrity::run(\Mgd\Infobanner\Kit\License\FreeIntegrity::targets($dir, $version), $this->product, $version,
+            fn (int $i): CallbackStore => $this->store('mgdKitIntegrity'), $this->http ?? new CurlTransport('MGDKit/1.0 (shopware6)'));
+        if ($r['notify'] && $this->shop instanceof AdminWarn) {
+            $m = \Mgd\Infobanner\Kit\License\FreeIntegrity::message($this->pluginName, $this->shop->domain(), $version, $r['changed']);
+            $this->shop->warnAdmin($m['subject'], sprintf(\Mgd\Infobanner\Kit\License\FreeIntegrity::WARN, $this->pluginName), $m['body']);
+        }
+    }
+
+    // Plugin-Ordner = erster Ordner nach oben mit composer.json
+    private function pluginDir(): string
+    {
+        if ($this->integrityDir !== '') {
+            return $this->integrityDir;
+        }
+        $d = __DIR__;
+        for ($i = 0; $i < 6; $i++) {
+            $d = dirname($d);
+            if (is_file($d . '/composer.json')) {
+                return $d;
+            }
+        }
+
+        return '';
+    }
+
+    // nur Tests
+    public function setPluginDir(string $dir): void
+    {
+        $this->integrityDir = $dir;
     }
 
     public function handler(): ApiHandler
