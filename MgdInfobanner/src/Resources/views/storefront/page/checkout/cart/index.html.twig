@@ -1,0 +1,16 @@
+{% sw_extends '@Storefront/storefront/page/checkout/cart/index.html.twig' %}
+
+{% block page_checkout_cart_header %}
+    {{ parent() }}
+    {% sw_include '@MgdInfobanner/storefront/page/checkout/cart/hinweisbox.html.twig' with {placement: 'beforeItems'} %}
+{% endblock %}
+
+{% block page_checkout_cart_product_table %}
+    {{ parent() }}
+    {% sw_include '@MgdInfobanner/storefront/page/checkout/cart/hinweisbox.html.twig' with {placement: 'afterItems'} %}
+{% endblock %}
+
+{% block page_checkout_cart_action_proceed %}
+    {% sw_include '@MgdInfobanner/storefront/page/checkout/cart/hinweisbox.html.twig' with {placement: 'beforeCheckout'} %}
+    {{ parent() }}
+{% endblock %}

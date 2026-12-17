@@ -1,0 +1,5 @@
+{% set products = page.cart.lineItems.flat|filter(item => (item.type == 'product')) %}
+{% set productNumbers = products|map(item => (item.payload.productNumber ?? null)) %}
+{% sw_include '@MgdInfobanner/storefront/component/hinweisbox/notice.html.twig' with {
+    placementSetting: 'noticeCartPlacement', placement: placement, productNumbers: productNumbers
+} %}

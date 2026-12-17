@@ -7,6 +7,10 @@
         <import resource="../../Kit/Platform/Shopware/Resources/config/services.xml"/>
     </imports>
     <services>
+        <service id="Mgd\Infobanner\Storefront\NoticeExtension">
+            <tag name="twig.extension"/>
+        </service>
+
         <!-- globale Banner -->
         <service id="Mgd\Infobanner\Subscriber\StorefrontSubscriber">
             <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>

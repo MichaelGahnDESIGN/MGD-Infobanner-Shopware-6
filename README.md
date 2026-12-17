@@ -1,6 +1,8 @@
 # MGD Infobanner für Shopware 6
 
-Ein Plugin von Michael Gahn DESIGN. Du brauchst Shopware **6.7**.
+Ein Plugin von Michael Gahn DESIGN. Die Einstellungsseite mit Reitern benötigt Shopware **6.7.16 oder neuer innerhalb der 6.7-Reihe**.
+
+Öffne unter „Meine Erweiterungen“ die Konfiguration. Wähle oben den Verkaufskanal. Im Reiter „Hinweisbox“ findest du Inhalt und Farbe, Platzierung und Zeitraum. Die fünf allgemeinen Banner haben eigene Reiter.
 
 ## Was ist das?
 
@@ -17,6 +19,12 @@ Du kannst einstellen:
 - Hintergrundfarbe (auch als Verlauf), Schriftfarbe und Knopf-Farben, oder eine fertige Farbvorlage
 - Anordnung: mittig, links, Text links und Knopf rechts, oder untereinander
 - ob Besucher das Banner schließen dürfen
+
+## Hinweisbox auf Artikelseiten und im Warenkorb
+
+Öffne unter **Erweiterungen → Meine Erweiterungen → MGD Infobanner → Konfiguration** die Karte **Hinweisbox**. Dort wählst du einen Verkaufskanal, schreibst deinen Text und stellst die Positionen ein. Auf der Artikelseite erscheint die Box auf Wunsch direkt nach dem Preis, vor dem Kaufbereich oder darunter. Auf der gefüllten Warenkorbseite stehen der Platz über oder unter den Artikeln und der Platz vor „Zur Kasse“ zur Wahl.
+
+Artikelnummern sind optional. Im Warenkorb genügt ein passender Artikel. „Anzeigen ab“ und „Anzeigen bis“ steuern den Zeitraum. Leere Felder lassen die jeweilige Grenze offen. Die Eingabe folgt der Zeitzone des Admin-Profils. Bei einem Zeitplan schaltet der Browser die Box anhand seiner Gerätezeit um, auch wenn die Seite bereits im Cache liegt. Auf neu installierten Shops ist die Hinweisbox zunächst ausgeschaltet.
 
 ## Neu in 1.3.4: Banner sichern
 
