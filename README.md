@@ -1,6 +1,8 @@
 # MGD Infobanner für Shopware 6
 
-Ein Plugin von Michael Gahn DESIGN. Du brauchst Shopware **6.7**.
+Ein Plugin von Michael Gahn DESIGN. Die Einstellungsseite mit Reitern benötigt Shopware **6.7.16 oder neuer innerhalb der 6.7-Reihe**.
+
+Öffne unter „Meine Erweiterungen“ die Konfiguration. Wähle oben den Verkaufskanal. Im Reiter „Hinweisbox“ findest du Inhalt und Farbe, Platzierung und Zeitraum. Die fünf allgemeinen Banner haben eigene Reiter.
 
 ## Was ist das?
 

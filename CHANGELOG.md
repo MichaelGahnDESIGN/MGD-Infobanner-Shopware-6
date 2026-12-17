@@ -3,6 +3,7 @@
 ## [1.4.0] - 2026-12-17
 
 - Neue Hinweisbox für Artikelseiten und den gefüllten Warenkorb. Text, Position, Zeitraum und optional Artikelnummern sind je Verkaufskanal einstellbar.
+- Eigenes Erweiterungsicon und getrennte Reiter für Hinweisbox und Banner. Die Auswahl des Verkaufskanals steht oberhalb der Reiter.
 
 ## [1.3.6] - 2026-12-16
 

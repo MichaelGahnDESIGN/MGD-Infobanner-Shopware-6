@@ -23,11 +23,13 @@ $res = __DIR__ . '/../MgdInfobanner/src/Resources/config';
 $cat = ConfigService::catalogFrom("$res/optionen.json", 'mgd-infobanner-shopware');
 $ok($cat !== null, 'Katalog gültig');
 $names = [];
-foreach (simplexml_load_file("$res/config.xml")->card as $card) {
-    foreach ($card->{'input-field'} as $f) {
-        $names[] = (string) $f->name;
-    }
+$schema = simplexml_load_file("$res/config.xml");
+foreach ($schema->xpath('/config/tab/card/input-field') as $f) {
+    $names[] = (string) $f->name;
 }
+$ok(array_map(static fn ($tab): string => (string) $tab->name, iterator_to_array($schema->tab, false))
+    === ['notice', 'banner1', 'banner2', 'banner3', 'banner4', 'banner5'], 'Hinweisbox zuerst, danach fünf Banner-Reiter');
+$ok(count($schema->tab[0]->card) === 3, 'Hinweisbox in drei Gruppen');
 $ok(array_map([ConfigStoreShopware::class, 'name'], $cat->exportable()) === $names, 'jede Option = Feld der config.xml');
 
 $store = new class () implements ConfigStore {
