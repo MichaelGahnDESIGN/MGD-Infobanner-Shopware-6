@@ -3,6 +3,82 @@
     "product": "mgd-infobanner-shopware",
     "options": [
         {
+            "id": "notice_enabled",
+            "type": "bool",
+            "exportable": true,
+            "default": false
+        },
+        {
+            "id": "notice_heading",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 120
+        },
+        {
+            "id": "notice_message",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 3000
+        },
+        {
+            "id": "notice_tone",
+            "type": "enum",
+            "exportable": true,
+            "default": "forest",
+            "enum": [
+                "forest",
+                "amber",
+                "blue"
+            ]
+        },
+        {
+            "id": "notice_product_placement",
+            "type": "enum",
+            "exportable": true,
+            "default": "beforeBuy",
+            "enum": [
+                "off",
+                "afterPrice",
+                "beforeBuy",
+                "afterBuy"
+            ]
+        },
+        {
+            "id": "notice_cart_placement",
+            "type": "enum",
+            "exportable": true,
+            "default": "beforeCheckout",
+            "enum": [
+                "off",
+                "beforeItems",
+                "afterItems",
+                "beforeCheckout"
+            ]
+        },
+        {
+            "id": "notice_product_numbers",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 6200
+        },
+        {
+            "id": "notice_starts_at",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 40
+        },
+        {
+            "id": "notice_ends_at",
+            "type": "string",
+            "exportable": true,
+            "default": "",
+            "maxLength": 40
+        },
+        {
             "id": "b1_active",
             "type": "bool",
             "exportable": true,

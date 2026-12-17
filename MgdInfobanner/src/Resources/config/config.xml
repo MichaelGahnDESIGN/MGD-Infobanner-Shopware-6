@@ -2,6 +2,135 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
     <card>
+        <title>Hinweisbox</title>
+        <title lang="de-DE">Hinweisbox</title>
+        <input-field type="bool">
+            <name>noticeEnabled</name>
+            <label>Hinweisbox anzeigen</label>
+            <label lang="de-DE">Hinweisbox anzeigen</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="text">
+            <name>noticeHeading</name>
+            <label>Überschrift</label>
+            <label lang="de-DE">Überschrift</label>
+            <helpText>Optional. Erscheint fett über dem Hinweistext.</helpText>
+            <helpText lang="de-DE">Optional. Erscheint fett über dem Hinweistext.</helpText>
+            <defaultValue></defaultValue>
+        </input-field>
+        <input-field type="textarea">
+            <name>noticeMessage</name>
+            <label>Hinweistext</label>
+            <label lang="de-DE">Hinweistext</label>
+            <helpText>Zeilenumbrüche bleiben erhalten.</helpText>
+            <helpText lang="de-DE">Zeilenumbrüche bleiben erhalten.</helpText>
+            <defaultValue></defaultValue>
+        </input-field>
+        <input-field type="single-select">
+            <name>noticeTone</name>
+            <label>Farbstil</label>
+            <label lang="de-DE">Farbstil</label>
+            <options>
+                <option>
+                    <id>forest</id>
+                    <name>Waldgrün</name>
+                    <name lang="de-DE">Waldgrün</name>
+                </option>
+                <option>
+                    <id>amber</id>
+                    <name>Bernstein</name>
+                    <name lang="de-DE">Bernstein</name>
+                </option>
+                <option>
+                    <id>blue</id>
+                    <name>Blau</name>
+                    <name lang="de-DE">Blau</name>
+                </option>
+            </options>
+            <defaultValue>forest</defaultValue>
+        </input-field>
+        <input-field type="single-select">
+            <name>noticeProductPlacement</name>
+            <label>Artikelseite</label>
+            <label lang="de-DE">Artikelseite</label>
+            <options>
+                <option>
+                    <id>off</id>
+                    <name>Ausblenden</name>
+                    <name lang="de-DE">Ausblenden</name>
+                </option>
+                <option>
+                    <id>afterPrice</id>
+                    <name>Direkt nach dem Preis</name>
+                    <name lang="de-DE">Direkt nach dem Preis</name>
+                </option>
+                <option>
+                    <id>beforeBuy</id>
+                    <name>Vor dem Kaufbereich</name>
+                    <name lang="de-DE">Vor dem Kaufbereich</name>
+                </option>
+                <option>
+                    <id>afterBuy</id>
+                    <name>Unter dem Kaufbereich</name>
+                    <name lang="de-DE">Unter dem Kaufbereich</name>
+                </option>
+            </options>
+            <defaultValue>beforeBuy</defaultValue>
+        </input-field>
+        <input-field type="single-select">
+            <name>noticeCartPlacement</name>
+            <label>Warenkorbseite</label>
+            <label lang="de-DE">Warenkorbseite</label>
+            <options>
+                <option>
+                    <id>off</id>
+                    <name>Ausblenden</name>
+                    <name lang="de-DE">Ausblenden</name>
+                </option>
+                <option>
+                    <id>beforeItems</id>
+                    <name>Über den Artikeln</name>
+                    <name lang="de-DE">Über den Artikeln</name>
+                </option>
+                <option>
+                    <id>afterItems</id>
+                    <name>Unter den Artikeln</name>
+                    <name lang="de-DE">Unter den Artikeln</name>
+                </option>
+                <option>
+                    <id>beforeCheckout</id>
+                    <name>Vor „Zur Kasse“</name>
+                    <name lang="de-DE">Vor „Zur Kasse“</name>
+                </option>
+            </options>
+            <defaultValue>beforeCheckout</defaultValue>
+        </input-field>
+        <input-field type="textarea">
+            <name>noticeProductNumbers</name>
+            <label>Artikelnummern</label>
+            <label lang="de-DE">Artikelnummern</label>
+            <helpText>Optional. Je Zeile oder durch Komma getrennt. Im Warenkorb reicht ein passender Artikel.</helpText>
+            <helpText lang="de-DE">Optional. Je Zeile oder durch Komma getrennt. Im Warenkorb reicht ein passender Artikel.</helpText>
+            <defaultValue></defaultValue>
+        </input-field>
+        <input-field type="datetime">
+            <name>noticeStartsAt</name>
+            <label>Anzeigen ab</label>
+            <label lang="de-DE">Anzeigen ab</label>
+            <helpText>Leer lassen für sofortige Anzeige. Die Eingabe folgt der Zeitzone des Admin-Profils.</helpText>
+            <helpText lang="de-DE">Leer lassen für sofortige Anzeige. Die Eingabe folgt der Zeitzone des Admin-Profils.</helpText>
+            <defaultValue></defaultValue>
+        </input-field>
+        <input-field type="datetime">
+            <name>noticeEndsAt</name>
+            <label>Anzeigen bis</label>
+            <label lang="de-DE">Anzeigen bis</label>
+            <helpText>Leer lassen für eine unbegrenzte Anzeige. Das Ende muss nach dem Start liegen.</helpText>
+            <helpText lang="de-DE">Leer lassen für eine unbegrenzte Anzeige. Das Ende muss nach dem Start liegen.</helpText>
+            <defaultValue></defaultValue>
+        </input-field>
+    </card>
+    <card>
         <title>Banner 1</title>
         <title lang="de-DE">Banner 1</title>
         <input-field type="bool">

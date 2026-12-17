@@ -36,6 +36,23 @@ $multi = static function (string $name, string $text, array $options) use ($x, $
 
     return $o . "            </options>\n        </input-field>\n";
 };
+// Die Hinweisbox bekommt eine eigene Karte und verwendet den bestehenden Export.
+$notice = "    <card>\n        <title>Hinweisbox</title>\n        <title lang=\"de-DE\">Hinweisbox</title>\n";
+$notice .= $field('bool', 'noticeEnabled', 'Hinweisbox anzeigen', 'false');
+$notice .= $field('text', 'noticeHeading', 'Überschrift', '', 'Optional. Erscheint fett über dem Hinweistext.');
+$notice .= $field('textarea', 'noticeMessage', 'Hinweistext', '', 'Zeilenumbrüche bleiben erhalten.');
+$notice .= $select('noticeTone', 'Farbstil', ['forest' => 'Waldgrün', 'amber' => 'Bernstein', 'blue' => 'Blau'], 'forest');
+$notice .= $select('noticeProductPlacement', 'Artikelseite', [
+    'off' => 'Ausblenden', 'afterPrice' => 'Direkt nach dem Preis', 'beforeBuy' => 'Vor dem Kaufbereich', 'afterBuy' => 'Unter dem Kaufbereich',
+], 'beforeBuy');
+$notice .= $select('noticeCartPlacement', 'Warenkorbseite', [
+    'off' => 'Ausblenden', 'beforeItems' => 'Über den Artikeln', 'afterItems' => 'Unter den Artikeln', 'beforeCheckout' => 'Vor „Zur Kasse“',
+], 'beforeCheckout');
+$notice .= $field('textarea', 'noticeProductNumbers', 'Artikelnummern', '', 'Optional. Je Zeile oder durch Komma getrennt. Im Warenkorb reicht ein passender Artikel.');
+$notice .= $field('datetime', 'noticeStartsAt', 'Anzeigen ab', '', 'Leer lassen für sofortige Anzeige. Die Eingabe folgt der Zeitzone des Admin-Profils.');
+$notice .= $field('datetime', 'noticeEndsAt', 'Anzeigen bis', '', 'Leer lassen für eine unbegrenzte Anzeige. Das Ende muss nach dem Start liegen.');
+$notice .= "    </card>\n";
+
 // Shopware: Inhaltsseiten sind Kategorien
 $pages = AdminForm::LABELS['pages'];
 unset($pages['content']);
@@ -46,6 +63,7 @@ foreach (Config::presets() as $k => $p) {
 }
 $d = Config::defaults();
 $out = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<config xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xsi:noNamespaceSchemaLocation=\"https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd\">\n";
+$out .= $notice;
 for ($n = 1; $n <= 5; $n++) {
     $ex = $n === 1 ? AdminForm::blank(true) : $d;
     $b = "b$n";
@@ -80,6 +98,7 @@ echo "config.xml ok\n";
 // Katalog für Konfiguration Export/Import - gleich aus der config.xml abgeleitet, so passt beides immer zusammen
 $types = ['bool' => 'bool', 'text' => 'string', 'textarea' => 'string', 'datetime' => 'string', 'single-select' => 'enum', 'multi-select' => 'set', 'colorpicker' => 'color'];
 $max = ['Prefix' => 80, 'Text' => 500, 'ButtonLabel' => 40, 'ButtonUrl' => 500, 'Start' => 40, 'End' => 40, 'ShowPaths' => 6200, 'HidePaths' => 6200];
+$max += ['noticeHeading' => 120, 'noticeMessage' => 3000, 'noticeProductNumbers' => 6200, 'noticeStartsAt' => 40, 'noticeEndsAt' => 40];
 $options = [];
 foreach (simplexml_load_string($out . '</config>')->card as $card) {
     foreach ($card->{'input-field'} as $f) {

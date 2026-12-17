@@ -1,0 +1,37 @@
+/* Eigenständige Hinweisbox mit kontrastreichen, vorgegebenen Farbvarianten. */
+.mgd-hinweisbox {
+    --hint-bg: #edf5ed;
+    --hint-text: #173a29;
+    --hint-accent: #35654d;
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    margin-block: .875rem;
+    padding: .875rem 1rem;
+    border: 1px solid var(--hint-accent);
+    border-inline-start-width: 4px;
+    border-radius: .55rem;
+    color: var(--hint-text);
+    background-color: var(--hint-bg);
+    text-align: start;
+}
+
+.mgd-hinweisbox[hidden] { display: none; }
+.mgd-hinweisbox--amber { --hint-bg: #fff6db; --hint-text: #50320c; --hint-accent: #815211; }
+.mgd-hinweisbox--blue { --hint-bg: #eaf3fb; --hint-text: #14324e; --hint-accent: #315f85; }
+
+.mgd-hinweisbox__icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    color: white;
+    background: var(--hint-accent);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.mgd-hinweisbox__body { min-width: 0; overflow-wrap: anywhere; }
+.mgd-hinweisbox__title { display: block; margin-block-end: .2rem; }
+.mgd-hinweisbox__message { margin: 0; white-space: pre-line; }

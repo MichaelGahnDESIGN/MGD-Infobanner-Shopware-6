@@ -1,0 +1,25 @@
+{% set message = config('MgdInfobanner.config.noticeMessage')|default('')|trim %}
+{% set schedule = mgd_hinweisbox_zeitraum(config('MgdInfobanner.config.noticeStartsAt'), config('MgdInfobanner.config.noticeEndsAt')) %}
+{% if config('MgdInfobanner.config.noticeEnabled') and config('MgdInfobanner.config.' ~ placementSetting) == placement
+    and message is not empty and schedule is not null
+    and mgd_hinweisbox_artikel_passt(config('MgdInfobanner.config.noticeProductNumbers'), productNumbers) %}
+    {% set timed = schedule.start is not null or schedule.end is not null %}
+    {% set style = config('MgdInfobanner.config.noticeTone') %}
+    {% set tone = style in ['forest', 'amber', 'blue'] ? style : 'forest' %}
+    {% set heading = config('MgdInfobanner.config.noticeHeading')|default('')|trim %}
+    <link rel="stylesheet" href="{{ asset('bundles/mgdinfobanner/notice.css') }}">
+    {% if timed %}
+        <script defer src="{{ asset('bundles/mgdinfobanner/notice.js') }}"></script>
+    {% endif %}
+    <div class="mgd-hinweisbox mgd-hinweisbox--{{ tone }}"
+         {% if timed %}hidden data-mgd-hinweisbox-time
+             data-start="{{ schedule.start }}" data-end="{{ schedule.end }}"{% endif %}>
+        <span class="mgd-hinweisbox__icon" aria-hidden="true">i</span>
+        <div class="mgd-hinweisbox__body">
+            {% if heading %}
+                <strong class="mgd-hinweisbox__title">{{ heading|e }}</strong>
+            {% endif %}
+            <p class="mgd-hinweisbox__message">{{ message|e }}</p>
+        </div>
+    </div>
+{% endif %}

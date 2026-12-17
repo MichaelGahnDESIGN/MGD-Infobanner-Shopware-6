@@ -1,5 +1,9 @@
 # Änderungen
 
+## [1.4.0] - 2026-12-17
+
+- Neue Hinweisbox für Artikelseiten und den gefüllten Warenkorb. Text, Position, Zeitraum und optional Artikelnummern sind je Verkaufskanal einstellbar.
+
 ## [1.3.6] - 2026-12-16
 
 - Neu: Einmal am Tag wird geprüft, ob die Dateien des Plugins noch dem Original entsprechen. Weicht etwas ab, bekommst du einen Hinweis im Admin und eine E-Mail. Es wird nichts abgeschaltet. Baukasten 1.32.0.
