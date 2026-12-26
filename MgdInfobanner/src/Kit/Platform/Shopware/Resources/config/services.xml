@@ -21,7 +21,7 @@
             <argument>mgd-infobanner-shopware</argument>
             <argument>MgdInfobanner</argument>
             <argument>MGD Infobanner</argument>
-            <argument>plugin-infobanner-shopware</argument>
+            <argument>mgd-infobanner-shopware</argument>
             <argument>false</argument>
             <!-- eigener Reiter "Lizenzen" (Theme) -->
             <call method="setOwnPro"><argument>false</argument></call>
