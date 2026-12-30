@@ -13,7 +13,7 @@ use Shopware\Core\Framework\Plugin\Context\UninstallContext;
 use Shopware\Core\Framework\Plugin\Context\UpdateContext;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
 
-// Plugin-Klasse MGD Infobanner - Kit unter src/Kit (Updates, Weitere Plugins, Installation melden)
+// Plugin-Klasse MGD Infobanner - Kit unter src/Kit (Updates, Weitere Plugins, Automatische Updates)
 class MgdInfobanner extends Plugin
 {
     public const PRODUCT = 'mgd-infobanner-shopware';
